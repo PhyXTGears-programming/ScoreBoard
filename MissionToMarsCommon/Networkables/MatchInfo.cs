@@ -6,15 +6,13 @@ namespace MissionToMarsCommon;
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 public record struct MatchInfo(
-    AllTeams team1Playing,
-    AllTeams team2Playing,
     bool isMatchActive,
     bool wasMatchInterrupted
 ) : INetworkable {
 
     public static byte __networkableId { get; set; }
 
-    public static readonly MatchInfo NO_MATCH_PLAYING = new MatchInfo(AllTeams.MERCURY, AllTeams.MERCURY, false, false);
+    public static readonly MatchInfo NO_MATCH_PLAYING = new MatchInfo(false, wasMatchInterrupted:false);
     
     // functions
 

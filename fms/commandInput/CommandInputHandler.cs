@@ -139,6 +139,8 @@ public static class CommandInputHandler {
         Parser.Default.ParseArguments
         <
             ExitProgramCommand,
+            TeamCommand,
+            PrematchCommand,
             MatchCommand,
             ScoreCommand,
             GetTimeCommand
@@ -148,6 +150,8 @@ public static class CommandInputHandler {
 
             (ExitProgramCommand cmd) => ExitProgramCommand.run(cmd),
             // These commands must return a task FromResult wraps a normal value to a task
+            (TeamCommand cmd) => Task.FromResult(TeamCommand.run(cmd)),
+            (PrematchCommand cmd) => Task.FromResult(PrematchCommand.run(cmd)),
             (MatchCommand cmd) => Task.FromResult(MatchCommand.run(cmd)),
             (ScoreCommand cmd) => Task.FromResult(ScoreCommand.run(cmd)),
             (GetTimeCommand cmd) => Task.FromResult(GetTimeCommand.run(cmd)),

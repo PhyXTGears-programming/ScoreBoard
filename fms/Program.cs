@@ -11,8 +11,13 @@ public class FMSMain {
     public static NetworkConnection JSD {get; private set;}
     public static NetworkConnection TB1 {get; private set;}
     public static NetworkConnection TB2 {get; private set;}
+
+    public static bool JSDReadyForMatch {get; private set;}
+    public static bool TB1ReadyForMatch {get; private set;}
+    public static bool TB2ReadyForMatch {get; private set;}
     
     public static bool areAllDevicesConnected => JSD.isConnected && TB1.isConnected && TB2.isConnected;
+    public static bool areAllDevicesReadyForMatch => JSDReadyForMatch && TB1ReadyForMatch && TB2ReadyForMatch;
 
     public static CancellationToken matchToken => matchCts.Token;
     public static bool isMatchActive => !matchCts.IsCancellationRequested;
@@ -81,6 +86,33 @@ public class FMSMain {
 
         TB2.whenConnectionLost(() => handleConnectionLost(TB2));
 
+        JSD.whenMessage(
+            "readyForMatch",
+            MessageFlags.NONE,
+            (MessageContext context) => {
+                JSDReadyForMatch = true;
+                Debugger.print("JSD is ready for match", Debugger.ErrorLevel.GOOD);
+            }
+        );
+
+        TB1.whenMessage(
+            "readyForMatch",
+            MessageFlags.NONE,
+            (MessageContext context) => {
+                TB1ReadyForMatch = true;
+                Debugger.print("TB1 is ready for match", Debugger.ErrorLevel.GOOD);
+            }
+        );
+
+        TB2.whenMessage(
+            "readyForMatch",
+            MessageFlags.NONE,
+            (MessageContext context) => {
+                TB2ReadyForMatch = true;
+                Debugger.print("TB2 is ready for match", Debugger.ErrorLevel.GOOD);
+            }
+        );
+
         team1 = new TeamControl(TeamSide.TEAM_1, JSD, TB1);
         team2 = new TeamControl(TeamSide.TEAM_2, JSD, TB2);
 
@@ -97,7 +129,71 @@ public class FMSMain {
 
     // api
 
-    public static void startMatch(AllTeams pTeam1Playing, AllTeams pTeam2Playing) {
+    public static void setTeams(AllTeams pTeam1Playing, AllTeams pTeam2Playing) {
+        if (isMatchActive) {
+            Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+        if (!areAllDevicesConnected) {
+            Debugger.print("Wait for all devices to connect before setting teams", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+        Debugger.print("Setting teams...");
+
+        team1Playing = pTeam1Playing;
+        team2Playing = pTeam2Playing;
+
+        Debugger.print($"{TeamSide.TEAM_1} is {team1Playing}");
+        Debugger.print($"{TeamSide.TEAM_2} is {team2Playing}");
+        
+        team1.setOverrideScore(0);
+        team2.setOverrideScore(0);
+
+        Message message = Message.createPublish(
+            "teams",
+            new TeamInfo(team1Playing, team2Playing)
+        );
+
+        TB1.message(message);
+        TB2.message(message);
+        JSD.message(message);
+
+        Debugger.print("Teams set");
+    }
+
+    public static void prematch() {
+        if (isMatchActive) {
+            Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+        if (!areAllDevicesConnected) {
+            Debugger.print("Wait for all devices to connect signaling prematch", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+        // Reset
+        JSDReadyForMatch = false;
+        TB1ReadyForMatch = false;
+        TB2ReadyForMatch = false;
+
+        Debugger.print("Signaling prematch...");
+
+        Message message = Message.create(
+            "prematch",
+            MessageFlags.NONE
+        );
+
+        TB1.message(message);
+        TB2.message(message);
+        JSD.message(message);
+
+        Debugger.print("Prematch signaled");
+    }
+
+    public static void startMatch() {
         if (isMatchActive) {
             Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
             return;
@@ -108,12 +204,14 @@ public class FMSMain {
             return;
         }
 
-        team1Playing = pTeam1Playing;
-        team2Playing = pTeam2Playing;
+        if (!areAllDevicesReadyForMatch) {
+            Debugger.print("Wait for all devices to be ready before starting match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
 
         Debugger.print("Starting match...");
-        Debugger.print($"Team 1: {pTeam1Playing}");
-        Debugger.print($"Team 2: {pTeam2Playing}");
+        Debugger.print($"{TeamSide.TEAM_1} is {team1Playing}");
+        Debugger.print($"{TeamSide.TEAM_2} is {team2Playing}");
 
         team1.setOverrideScore(0);
         team2.setOverrideScore(0);
@@ -123,11 +221,9 @@ public class FMSMain {
         matchCts.Dispose();
         matchCts = new CancellationTokenSource();
 
-        //matchTask = handleMatch(matchCts.Token).IfFaultedThrowToTop();
-
         Message matchInfoMessage = Message.createPublish(
             "matchInfo",
-            new MatchInfo(pTeam1Playing, pTeam2Playing, true, wasMatchInterrupted:false)
+            new MatchInfo(true, wasMatchInterrupted:false)
         );
 
         TB1.message(matchInfoMessage);
@@ -155,7 +251,7 @@ public class FMSMain {
 
         Message matchInfoMessage = Message.createPublish(
             "matchInfo",
-            new MatchInfo(team1Playing, team2Playing, false, wasMatchInterrupted:wasInterrupted)
+            new MatchInfo(false, wasMatchInterrupted:wasInterrupted)
         );
 
         TB1.message(matchInfoMessage);
@@ -165,19 +261,13 @@ public class FMSMain {
         team1.stopTimer();
         team2.stopTimer();
 
+        // Reset
+        JSDReadyForMatch = false;
+        TB1ReadyForMatch = false;
+        TB2ReadyForMatch = false;
+
+
         Debugger.printFancyBanner("Match stopped");
-    }
-    
-    
-    public static void _setTeamPlaying(TeamSide pSide, AllTeams pTeamPlaying) {
-        switch (pSide) {
-            case TeamSide.TEAM_1:
-                team1Playing = pTeamPlaying;
-                break;
-            case TeamSide.TEAM_2:
-                team2Playing = pTeamPlaying;
-                break;
-        }
     }
 
     public static AllTeams getTeamPlaying(TeamSide pSide) {
@@ -211,28 +301,6 @@ public class FMSMain {
         }
 
         return 0;
-    }
-
-    public static void _startTeamTimer(TeamSide pSide) {
-        switch (pSide) {
-            case TeamSide.TEAM_1:
-                team1.matchStarted();
-                break;
-            case TeamSide.TEAM_2:
-                team2.matchStarted();
-                break;
-        }
-    }
-
-    public static void _stopTeamTimer(TeamSide pSide) {
-        switch (pSide) {
-            case TeamSide.TEAM_1:
-                team1.stopTimer();
-                break;
-            case TeamSide.TEAM_2:
-                team2.stopTimer();
-                break;
-        }
     }
     
     public static TimeSpan getTeamCurrentTime(TeamSide pSide) {

@@ -27,8 +27,14 @@ public partial class FieldNotificationViewer : Control {
         notificationTimeLeft = Mathf.Max(notificationTimeLeft - (float) delta, 0);
 
         if (notificationTimeLeft == 0) {
-            popNotification();
+            removeNotification(currentNotification);
         }
+    }
+
+    public override void _ExitTree() {
+        fieldNotificationOnScreenEvent = null;
+        fieldNotificationAllClearedEvent = null;
+        currentNotification?.QueueFree();
     }
 
     // api
@@ -74,14 +80,21 @@ public partial class FieldNotificationViewer : Control {
 
     // functions
 
+    private bool _allClearFired = false;
+
     private void updateNotifications() {
         if (notifications.Count == 0) {
-            bool popped = tryPopCurrentFromScreen();
+            tryPopCurrentFromScreen();
 
             // Nothing to show
-            if (popped) { fieldNotificationAllClearedEvent?.Invoke(); }
+            if (!_allClearFired) {
+                fieldNotificationAllClearedEvent?.Invoke();
+                _allClearFired = true;
+            }
             return;
         }
+        
+        _allClearFired = false;
 
         FieldNotification highestPriority = notifications.Max;
 
@@ -98,12 +111,6 @@ public partial class FieldNotificationViewer : Control {
         AddChild(currentNotification);
 
         fieldNotificationOnScreenEvent?.Invoke();
-    }
-
-    private void popNotification() {
-        if (!hasNotificationOnScreen) { return; }
-
-        removeNotification(currentNotification);
     }
 
     private bool tryPopCurrentFromScreen() {

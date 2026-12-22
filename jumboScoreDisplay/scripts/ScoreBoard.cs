@@ -193,11 +193,12 @@ public partial class ScoreBoard : Panel {
         return teamUI;
     }
 
-    private void matchStarted() {
-        // NOTE: This UI has to come first other UI stuff goes after starting timers
+    private void teamsSet() {
         updateTeam1(Main.team1Playing);
         updateTeam2(Main.team2Playing);
+    }
 
+    private void matchStarted() {
         netStartTimer(TeamSide.TEAM_1);
         netStartTimer(TeamSide.TEAM_2);
 
@@ -214,6 +215,7 @@ public partial class ScoreBoard : Panel {
     // networking
 
     private void netSetupEvents() {
+        Main.whenTeamsSet(teamsSet);
         Main.whenMatchStarted(matchStarted);
         Main.whenMatchStopped(matchStopped);
 

@@ -46,6 +46,8 @@ public static class NetworkObjectManager {
         register<MatchInfo>();
         register<TimeInfo>();
         register<TimerStartStopInfo>();
+        register<TeamInfo>();
+        register<PostMatchInfo>();
 
         //////////
 

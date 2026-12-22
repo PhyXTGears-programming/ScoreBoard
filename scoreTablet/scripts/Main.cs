@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading;
 using Godot;
 using MissionToMarsCommon;
+using MissionToMarsCommonGodot;
 
 
 namespace ScoreBroad;
@@ -15,10 +16,17 @@ public partial class Main : Control {
     public static TeamSide mySide {get; private set;}
     
     public static NetworkConnection FMS {get; private set;}
+
+    public static FieldNotificationViewer fieldNotificationViewer {get; private set;}
+    private static FieldNotification FMSNotConnectedNotificationTempRef;
+
+    public static bool isReadyForMatch {get; private set;}
     public static AllTeams myTeamPlaying {get; private set;}
 
+    public static bool wasMatchActiveFlag {get; private set;}
+
     public static bool isTabletActive => !tabletActiveCts.IsCancellationRequested;
-    public static CancellationToken matchToken => tabletActiveCts.Token;
+    public static CancellationToken tabletToken => tabletActiveCts.Token;
     
     private static CancellationTokenSource tabletActiveCts = new CancellationTokenSource();
 
@@ -29,6 +37,8 @@ public partial class Main : Control {
 
     public override void _EnterTree() {
         NetworkObjectManager.warmUp();
+        
+        fieldNotificationViewer = GetNode<FieldNotificationViewer>("fieldNotifications");
 
         string[] args = OS.GetCmdlineArgs();
 
@@ -81,6 +91,9 @@ public partial class Main : Control {
             isTB1 ? NetworkConstants.FMS_PORT_TB1 : NetworkConstants.FMS_PORT_TB2,
             pLocalPort: isTB1 ? NetworkConstants.TB1_PORT : NetworkConstants.TB2_PORT
         );
+
+        FMSNotConnectedNotificationTempRef =
+            fieldNotificationViewer.pushNotification(FieldNotifications.FMSNotConnected);
     }
 
     // Putting this in ready ensures all children are already setup before this is called
@@ -104,11 +117,52 @@ public partial class Main : Control {
         matchStoppedEvent = null;
     }
 
-    public static void startTablet(AllTeams pTeam1Playing, AllTeams pTeam2Playing) {
+    public static void setTeams(AllTeams pTeam1Playing, AllTeams pTeam2Playing) {
+        if (isMatchActive) {
+            Debugger.print("There is an ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+
+        Debugger.print("Setting team...");
+        
+        myTeamPlaying = isTB1 ? pTeam1Playing : pTeam2Playing;
+
+        Debugger.print($"{TeamSide.TEAM_1} is {pTeam1Playing}");
+        Debugger.print($"{TeamSide.TEAM_2} is {pTeam2Playing}");
+        Debugger.print($"MY_TEAM is {myTeamPlaying}");
+        
+        Debugger.print("Team set");
+    }
+
+    public static void prematch() {
         if (isTabletActive) {
             Debugger.print("Tablet is already active", pErrorLevel:Debugger.ErrorLevel.WARNING);
             return;
         }
+
+        isReadyForMatch = false;
+
+        Debugger.print("Prematch signaling by FMS...");
+
+        fieldNotificationViewer.pushNotification(FieldNotifications.prematch);
+
+        Debugger.print($"Prematch signaled by FMS");
+    }
+    
+
+    public static void startTablet() {
+        if (isTabletActive) {
+            Debugger.print("Tablet is already active", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+        
+        if (!isReadyForMatch) {
+            Debugger.print("Prematch was not called. Not ready", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+        wasMatchActiveFlag = true;
 
         Debugger.print("Starting tablet...");
 
@@ -116,11 +170,9 @@ public partial class Main : Control {
         tabletActiveCts.Dispose();
         tabletActiveCts = new CancellationTokenSource();
 
-        myTeamPlaying = isTB1 ? pTeam1Playing : pTeam2Playing;
-
         matchStartedEvent?.Invoke();
         
-        Debugger.print($"Tablet started: {pTeam1Playing} VS {pTeam2Playing}");
+        Debugger.print($"Tablet started");
     }
 
     public static void stopTablet() {
@@ -129,11 +181,15 @@ public partial class Main : Control {
             return;
         }
 
+        wasMatchActiveFlag = false;
+
         Debugger.print("Stopping tablet...");
 
         tabletActiveCts.Cancel();
 
         matchStoppedEvent?.Invoke();
+
+        isReadyForMatch = false;
         
         Debugger.print("Tablet stopped");
     }
@@ -166,6 +222,8 @@ public partial class Main : Control {
         (bool pFirstConnection) => {
             if (pFirstConnection) {
                 Debugger.print("Hello, FMS");
+                fieldNotificationViewer.cancelNotification(FMSNotConnectedNotificationTempRef);
+                FMSNotConnectedNotificationTempRef = null;
             }
             else {
                 Debugger.print("Welcome back, FMS");
@@ -173,19 +231,71 @@ public partial class Main : Control {
         }
         );
 
-        FMS.whenConnectionLost(() => stopTablet());
+        FMS.whenConnectionLost(
+            () => {
+                // FIXME: This is a little be sloppy being here
+                if (wasMatchActiveFlag) {
+                    fieldNotificationViewer.pushNotification(FieldNotifications.matchInterruptedAndStopped);
+                }
+                fieldNotificationViewer.pushNotification(FieldNotifications.FMSConnectionLostMatchInterrupted);
+                stopTablet();
+                // FIXME: If default teams change this is broken
+                setTeams(AllTeams.MERCURY, AllTeams.MERCURY);
+            }
+        );
 
+        FMS.whenMessagePublish("teams", netSetTeams);
+        FMS.whenMessage("prematch", MessageFlags.NONE, netUpdatePrematchInfo);
         FMS.whenMessagePublish("matchInfo", netUpdateMatchInfo);
+    }
+
+    private static void netSetTeams(MessageContext context) {
+        if (context.message.getPayload<TeamInfo>() is not TeamInfo teamInfo) { return; }
+
+        setTeams(teamInfo.team1Playing, teamInfo.team2Playing);
+    }
+
+
+    private static void netUpdatePrematchInfo(MessageContext context) {
+        prematch();
+        
+        Message message = Message.create("readyForMatch", MessageFlags.NONE);
+
+        if (!fieldNotificationViewer.hasNotificationOnScreen) {
+            isReadyForMatch = true;
+
+            FMS.message(message);
+        }
+        else {
+            void whenCleared() {
+                isReadyForMatch = true;
+
+                FMS.message(message);
+
+                fieldNotificationViewer.removeWhenFieldNotificationAllCleared(whenCleared);
+            }
+
+            fieldNotificationViewer.whenFieldNotificationAllCleared(whenCleared);
+        }
     }
 
     private static void netUpdateMatchInfo(MessageContext context) {
         if (context.message.getPayload<MatchInfo>() is not MatchInfo matchInfo) { return; }
 
         if (matchInfo.isMatchActive) {
-            startTablet(matchInfo.team1Playing, matchInfo.team2Playing);
+            startTablet();
         }
         else {
             stopTablet();
+
+            // FIXME: This is a little be sloppy being here
+            if (matchInfo.wasMatchInterrupted) {
+                fieldNotificationViewer.pushNotification(FieldNotifications.matchInterruptedAndStopped);
+            }
+            else {
+                // FIXME: Add small delay before showing this so that the people can still see end of match visuals
+                fieldNotificationViewer.pushNotification(FieldNotifications.matchOver);
+            }
         }
     }
 }
