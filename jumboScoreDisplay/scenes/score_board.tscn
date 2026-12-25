@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://8fbbmsgnu3nh" path="res://scripts/MatchFeedInitializer.cs" id="4_qnge1"]
 [ext_resource type="Texture2D" uid="uid://cukl6s3imdo7m" path="res://assets/test_card.png" id="4_t8f0e"]
 [ext_resource type="AudioStream" uid="uid://yn5g8w5pyt07" path="res://assets/sounds/MissionToMarsMatchStart.wav" id="5_dvfkj"]
+[ext_resource type="PackedScene" uid="uid://d2facboj5jmh4" path="res://scenes/team_introduction.tscn" id="8_qlyxc"]
 
 [sub_resource type="Animation" id="Animation_2c4ns"]
 length = 0.001
@@ -135,7 +136,7 @@ grow_vertical = 2
 theme = ExtResource("1_wcrpl")
 script = ExtResource("2_2c4ns")
 
-[node name="vbox" type="VBoxContainer" parent="." unique_id=731226082]
+[node name="body" type="VBoxContainer" parent="." unique_id=731226082]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,67 +145,67 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="matchInfo" type="PanelContainer" parent="vbox" unique_id=452910400]
+[node name="matchInfo" type="PanelContainer" parent="body" unique_id=452910400]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_type_variation = &"matchInfoBanner"
 
-[node name="matchInfo" type="Label" parent="vbox/matchInfo" unique_id=1410167828]
+[node name="matchInfo" type="Label" parent="body/matchInfo" unique_id=1410167828]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Match --"
 
-[node name="hbox" type="HBoxContainer" parent="vbox/matchInfo" unique_id=696106274]
+[node name="hbox" type="HBoxContainer" parent="body/matchInfo" unique_id=696106274]
 layout_mode = 2
 
-[node name="MissionToMarsLogo" type="PanelContainer" parent="vbox/matchInfo/hbox" unique_id=1232375827]
+[node name="MissionToMarsLogo" type="PanelContainer" parent="body/matchInfo/hbox" unique_id=1232375827]
 layout_mode = 2
 theme_type_variation = &"MissionToMarsLogoBGColor"
 
-[node name="margin" type="MarginContainer" parent="vbox/matchInfo/hbox/MissionToMarsLogo" unique_id=1580733721]
+[node name="margin" type="MarginContainer" parent="body/matchInfo/hbox/MissionToMarsLogo" unique_id=1580733721]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_right = 5
 
-[node name="text" type="Label" parent="vbox/matchInfo/hbox/MissionToMarsLogo/margin" unique_id=1093399934]
+[node name="text" type="Label" parent="body/matchInfo/hbox/MissionToMarsLogo/margin" unique_id=1093399934]
 layout_mode = 2
 theme_type_variation = &"MissionToMarsLogoTextColor"
 text = "Mission To Mars"
 
-[node name="scoreBanner" type="PanelContainer" parent="vbox" unique_id=1464670319]
+[node name="scoreBanner" type="PanelContainer" parent="body" unique_id=1464670319]
 layout_mode = 2
 theme_type_variation = &"inset"
 
-[node name="teamsBanner" type="HBoxContainer" parent="vbox/scoreBanner" unique_id=504128123]
+[node name="teamsBanner" type="HBoxContainer" parent="body/scoreBanner" unique_id=504128123]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="vsSeperator" type="PanelContainer" parent="vbox/scoreBanner/teamsBanner" unique_id=260879779]
+[node name="vsSeperator" type="PanelContainer" parent="body/scoreBanner/teamsBanner" unique_id=260879779]
 custom_minimum_size = Vector2(0, 79)
 layout_mode = 2
 theme_type_variation = &"vsSeperatorBG"
 
-[node name="margin" type="MarginContainer" parent="vbox/scoreBanner/teamsBanner/vsSeperator" unique_id=1705883484]
+[node name="margin" type="MarginContainer" parent="body/scoreBanner/teamsBanner/vsSeperator" unique_id=1705883484]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="vbox" type="VBoxContainer" parent="vbox/scoreBanner/teamsBanner/vsSeperator/margin" unique_id=1802489576]
+[node name="vbox" type="VBoxContainer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin" unique_id=1802489576]
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 
-[node name="text" type="Label" parent="vbox/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=621930138]
+[node name="text" type="Label" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=621930138]
 layout_mode = 2
 size_flags_vertical = 6
 theme_type_variation = &"vsSeperatorText"
 text = "VS"
 horizontal_alignment = 1
 
-[node name="group" type="CanvasGroup" parent="vbox/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=795820878]
+[node name="group" type="CanvasGroup" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=795820878]
 self_modulate = Color(1, 1, 1, 0)
 
-[node name="bell" type="TextureRect" parent="vbox/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group" unique_id=578657904]
+[node name="bell" type="TextureRect" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group" unique_id=578657904]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
 offset_top = 38.0
@@ -214,7 +215,7 @@ texture = ExtResource("3_2c4ns")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="striker" type="TextureRect" parent="vbox/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1041309424]
+[node name="striker" type="TextureRect" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1041309424]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -230,24 +231,24 @@ texture = ExtResource("4_dvfkj")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="anim" type="AnimationPlayer" parent="vbox/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1829784109]
+[node name="anim" type="AnimationPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1829784109]
 libraries/ = SubResource("AnimationLibrary_qlyxc")
 autoplay = &"RESET"
 
-[node name="sound" type="AudioStreamPlayer" parent="vbox/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1710718885]
+[node name="sound" type="AudioStreamPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1710718885]
 
-[node name="margin" type="MarginContainer" parent="vbox" unique_id=153560062]
+[node name="margin" type="MarginContainer" parent="body" unique_id=153560062]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="errorNoFeed" type="TextureRect" parent="vbox/margin" unique_id=1292971900]
+[node name="errorNoFeed" type="TextureRect" parent="body/margin" unique_id=1292971900]
 modulate = Color(1.2363764, 1.2363764, 1.2363764, 1)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("4_t8f0e")
 script = ExtResource("4_qnge1")
 
-[node name="errorMessage" type="PanelContainer" parent="vbox/margin/errorNoFeed" unique_id=166813829]
+[node name="errorMessage" type="PanelContainer" parent="body/margin/errorNoFeed" unique_id=166813829]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -262,7 +263,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_t8f0e")
 
-[node name="text" type="Label" parent="vbox/margin/errorNoFeed/errorMessage" unique_id=1726788364]
+[node name="text" type="Label" parent="body/margin/errorNoFeed/errorMessage" unique_id=1726788364]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "[UNABLE TO INITIALIZE MATCH FEED]"
+
+[node name="teamIntroduction" parent="." unique_id=130797938 instance=ExtResource("8_qlyxc")]
+unique_name_in_owner = true
+layout_mode = 1

@@ -34,12 +34,13 @@ public partial class ScoreBoard : Panel {
     // nodes
 
     private HBoxContainer teamsBanner;
-    private AnimationPlayer bellAnimation;
 
     private Team team1UI;
-
     private Team team2UI;
-
+    
+    private TeamIntroduction teamIntroductionAnimation;
+    private AnimationPlayer bellAnimation;
+    
     private PackedScene teamMercuryScene;
     private PackedScene teamVenusScene;
     private PackedScene teamJupiterScene;
@@ -56,6 +57,7 @@ public partial class ScoreBoard : Panel {
 
         teamsBanner = GetNode<HBoxContainer>("%teamsBanner");
 
+        teamIntroductionAnimation = GetNode<TeamIntroduction>("%teamIntroduction");
         bellAnimation = GetNode<Control>("%bell").GetNode<AnimationPlayer>("anim");
 
         updateTeam1(team1);
@@ -196,6 +198,8 @@ public partial class ScoreBoard : Panel {
     private void teamsSet() {
         updateTeam1(Main.team1Playing);
         updateTeam2(Main.team2Playing);
+
+        teamIntroductionAnimation.play(Main.team1Playing, Main.team2Playing);
     }
 
     private void matchStarted() {
@@ -203,6 +207,8 @@ public partial class ScoreBoard : Panel {
         netStartTimer(TeamSide.TEAM_2);
 
         bellAnimation.Play("bellRing");
+        
+        teamIntroductionAnimation.stop();
     }
 
     private void matchStopped() {
@@ -210,6 +216,7 @@ public partial class ScoreBoard : Panel {
         stopTeamLocalTimer(TeamSide.TEAM_2);
 
         bellAnimation.Play("RESET");
+        teamIntroductionAnimation.reset();
     }
 
     // networking

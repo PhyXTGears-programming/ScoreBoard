@@ -118,7 +118,7 @@ public partial class Main : Control {
     }
 
     public static void setTeams(AllTeams pTeam1Playing, AllTeams pTeam2Playing) {
-        if (isMatchActive) {
+        if (isTabletActive) {
             Debugger.print("There is an ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
             return;
         }
