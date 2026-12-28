@@ -86,3 +86,39 @@ public static class MessageFlagsExtensions {
         return flags;
     }
 }
+
+public static class AllTeamsExtensions {
+    public static string GetWinningQuote(this AllTeams pTeam) {
+        switch (pTeam) {
+            case AllTeams.MERCURY:
+                // Generic quote
+                return "We have a lot of potential. Do not underestimate us, we come, we go and take the victory with us. \n– Founder of team MERCURY";
+            case AllTeams.VENUS:
+                // Generic quote
+                return "Why are we named after the hottest planet in the solar system? Well that's because our founder was the \"hottest man in the solar system”. \n– Founder of team VENUS";
+            case AllTeams.JUPITER:
+                // Generic quote
+                return "Sparkly jupiter is a dream for all to have. \n– Founder of team JUPITER";
+            case AllTeams.SATURN:
+                // Real quote
+                return "We want our score as big and great as Saturn's rings! \n– Founder of team SATURN";
+        }
+
+        return "Uhhh, wait we have a winning quote?";
+    }
+
+    public static string GetWinningBanner(this AllTeams pTeam) {
+        switch (pTeam) {
+            case AllTeams.MERCURY:
+                return "  MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS  ";
+            case AllTeams.VENUS:
+                return "  VENUS   WINS   VENUS   WINS   VENUS   WINS   VENUS   WINS   VENUS   WINS   VENUS   WINS   VENUS   WINS   VENUS   WINS  ";
+            case AllTeams.JUPITER:
+                return "  JUPITER   WINS   JUPITER   WINS   JUPITER   WINS   JUPITER   WINS   JUPITER   WINS   JUPITER   WINS   JUPITER   WINS   JUPITER   WINS  ";
+            case AllTeams.SATURN:
+                return "  SATURN   WINS   SATURN   WINS   SATURN   WINS   SATURN   WINS   SATURN   WINS   SATURN   WINS   SATURN   WINS   SATURN   WINS  ";
+        }
+
+        return "  THIS IS A BANNER   THIS IS A BANNER   THIS IS A BANNER   THIS IS A BANNER   THIS IS A BANNER   THIS IS A BANNER   ";
+    }
+}

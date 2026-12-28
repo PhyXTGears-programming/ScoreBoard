@@ -7,61 +7,30 @@ namespace ScoreBroad;
 
 public partial class ScoreBoard : Panel {
 
-
-    // vars
-
-    [Export] private AllTeams team1 {
-        get;
-
-        set {
-            updateTeam1(value);
-
-            field = value;
-        }
-    }
-
-    [Export] private AllTeams team2 {
-        get;
-
-        set {
-            updateTeam2(value);
-
-            field = value;
-        }
-    }
-    
-
     // nodes
 
     private HBoxContainer teamsBanner;
 
-    private Team team1UI;
-    private Team team2UI;
+    private TeamUI team1UI;
+    private TeamUI team2UI;
     
     private TeamIntroduction teamIntroductionAnimation;
+    private MatchWinnerAnimation matchWinnerAnimation;
     private AnimationPlayer bellAnimation;
     
-    private PackedScene teamMercuryScene;
-    private PackedScene teamVenusScene;
-    private PackedScene teamJupiterScene;
-    private PackedScene teamSaturnScene;
-
     // godot functions
 
     public override void _Ready() {
-
-        teamMercuryScene = ResourceLoader.Load<PackedScene>("res://scenes/team_mercury.tscn");
-        teamVenusScene = ResourceLoader.Load<PackedScene>("res://scenes/team_venus.tscn");
-        teamJupiterScene = ResourceLoader.Load<PackedScene>("res://scenes/team_jupiter.tscn");
-        teamSaturnScene = ResourceLoader.Load<PackedScene>("res://scenes/team_saturn.tscn");
-
         teamsBanner = GetNode<HBoxContainer>("%teamsBanner");
 
+        team1UI = GetNode<TeamUI>("%team1");
+        team2UI = GetNode<TeamUI>("%team2");
+
         teamIntroductionAnimation = GetNode<TeamIntroduction>("%teamIntroduction");
+        matchWinnerAnimation = GetNode<MatchWinnerAnimation>("%matchWinner");
         bellAnimation = GetNode<Control>("%bell").GetNode<AnimationPlayer>("anim");
 
-        updateTeam1(team1);
-        updateTeam2(team2);
+        matchWinnerAnimation.play(AllTeams.JUPITER, AllTeams.MERCURY, MatchWinner.TIE);
 
         netSetupEvents();
     }
@@ -132,67 +101,15 @@ public partial class ScoreBoard : Panel {
     
 
     private void updateTeam1(AllTeams pTeam) {
-        if (!IsInsideTree()) { return; }
+        if (!IsInstanceValid(team1UI)) { return; }
 
-        Team team = createTeamUI(pTeam);
-
-        if (IsInstanceValid(team1UI)) {
-            team1UI.Free();
-        }
-
-        team.useLeft = false;
-
-        team1UI = team;
-        
-        teamsBanner.AddChild(team);
-        teamsBanner.MoveChild(team, 0);
+        team1UI.Theme = TeamUtil.getThemeForTeam(pTeam);
     }
 
     private void updateTeam2(AllTeams pTeam) {
-        if (!IsInsideTree()) { return; }
+        if (!IsInstanceValid(team2UI)) { return; }
 
-        Team team = createTeamUI(pTeam);
-
-        if (IsInstanceValid(team2UI)) {
-            team2UI.Free();
-        }
-        team.useLeft = true;
-
-        team2UI = team;
-        
-        teamsBanner.AddChild(team);
-        teamsBanner.MoveChild(team, 2);
-    }
-
-    private Team createTeamUI(AllTeams pTeam) {
-        PackedScene scene = null;
-
-        switch (pTeam) {
-            case AllTeams.MERCURY:
-                scene = teamMercuryScene;
-                break;
-    
-            case AllTeams.VENUS:
-                scene = teamVenusScene;
-                break;
-    
-            case AllTeams.JUPITER:
-                scene = teamJupiterScene;
-                break;
-    
-            case AllTeams.SATURN:
-                scene = teamSaturnScene;
-                break;
-        }
-
-        if (scene == null) {
-            Debugger.printError($"No team scene loaded for {pTeam.ToString()}");
-            return null;
-        }
-
-        Team teamUI = scene.Instantiate<Team>();
-
-        return teamUI;
+        team2UI.Theme = TeamUtil.getThemeForTeam(pTeam);
     }
 
     private void teamsSet() {

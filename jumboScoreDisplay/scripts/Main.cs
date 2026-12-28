@@ -250,6 +250,84 @@ public partial class Main : Control {
     }
 }
 
+public static partial class TeamUtil {
+    public readonly static Theme teamMercuryTheme = ResourceLoader.Load<Theme>("res://assets/team_mercury_theme.tres");
+    public readonly static Theme teamVenusTheme = ResourceLoader.Load<Theme>("res://assets/team_venus_theme.tres");
+    public readonly static Theme teamJupiterTheme = ResourceLoader.Load<Theme>("res://assets/team_jupiter_theme.tres");
+    public readonly static Theme teamSaturnTheme = ResourceLoader.Load<Theme>("res://assets/team_saturn_theme.tres");
+
+    public static readonly VideoStream teamMercuryVideo = ResourceLoader.Load<VideoStream>("res://assets/videos/MERCURY/0000-0120.mkv");
+    public static readonly VideoStream teamVenusVideo = ResourceLoader.Load<VideoStream>("res://assets/videos/VENUS/0000-0120.mkv");
+    public static readonly VideoStream teamJupiterVideo = ResourceLoader.Load<VideoStream>("res://assets/videos/JUPITER/0000-0120.mkv");
+    public static readonly VideoStream teamSaturnVideo = ResourceLoader.Load<VideoStream>("res://assets/videos/SATURN/0000-0120.mkv");
+
+
+    public readonly static PackedScene teamBaseScene = ResourceLoader.Load<PackedScene>("res://scenes/team_base.tscn");
+
+    public static TeamUI createTeamUI(AllTeams pTeam, TeamSide side = TeamSide.TEAM_1) {
+        if (Debugger.errorIf(teamBaseScene == null)) { return null; }
+
+        TeamUI teamUI = teamBaseScene.Instantiate<TeamUI>();
+
+        teamUI.Theme = getThemeForTeam(pTeam);
+        teamUI.side = side;
+
+        return teamUI;
+    }
+
+    public static Theme getThemeForTeam(AllTeams pTeam) {
+        Theme teamTheme = null;
+
+        switch (pTeam) {
+            case AllTeams.MERCURY:
+                teamTheme = teamMercuryTheme;
+                break;
+    
+            case AllTeams.VENUS:
+                teamTheme = teamVenusTheme;
+                break;
+    
+            case AllTeams.JUPITER:
+                teamTheme = teamJupiterTheme;
+                break;
+    
+            case AllTeams.SATURN:
+                teamTheme = teamSaturnTheme;
+                break;
+        }
+
+        if (Debugger.errorIf(teamTheme == null)) { return null; }
+
+        return teamTheme;
+    }
+
+    public static VideoStream getVideoForTeam(AllTeams pTeam) {
+        VideoStream teamVideo = null;
+
+        switch (pTeam) {
+            case AllTeams.MERCURY:
+                teamVideo = teamMercuryVideo;
+                break;
+    
+            case AllTeams.VENUS:
+                teamVideo = teamVenusVideo;
+                break;
+    
+            case AllTeams.JUPITER:
+                teamVideo = teamJupiterVideo;
+                break;
+    
+            case AllTeams.SATURN:
+                teamVideo = teamSaturnVideo;
+                break;
+        }
+
+        if (Debugger.errorIf(teamVideo == null)) { return null; }
+
+        return teamVideo;
+    }
+}
+
 public delegate void TeamsSetEvent();
 public delegate void MatchStartedEvent();
 public delegate void MatchStoppedEvent();

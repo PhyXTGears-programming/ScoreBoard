@@ -1,4 +1,4 @@
-<Project Sdk="Godot.NET.Sdk/4.6.3">
+<Project Sdk="Godot.NET.Sdk/4.8.0">
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
@@ -9,7 +9,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\MissionToMarsCommon\MissionToMarsCommon.csproj" AdditionalProperties="UseCustomInit=true" />
-    </ItemGroup>
+    </ItemGroup>    
 
     <Target Name="CopyEnvToProjectRoot" BeforeTargets="Build">
         <Copy SourceFiles="..\MissionToMarsCommon\app.env" DestinationFolder="$(MSBuildProjectDirectory)" SkipUnchangedFiles="false" />

@@ -3,11 +3,13 @@
 [ext_resource type="Theme" uid="uid://dtt5m3uqnovk5" path="res://assets/score_banner_theme.tres" id="1_wcrpl"]
 [ext_resource type="Script" uid="uid://buo7lk7t1hkfb" path="res://scripts/ScoreBoard.cs" id="2_2c4ns"]
 [ext_resource type="Texture2D" uid="uid://gydrgq8km1dr" path="res://assets/icons/bell.svg" id="3_2c4ns"]
+[ext_resource type="PackedScene" uid="uid://bqdqn00l81mri" path="res://scenes/team_base.tscn" id="3_fnf6i"]
 [ext_resource type="Texture2D" uid="uid://b4xm17f1ju74f" path="res://assets/icons/belStriker.svg" id="4_dvfkj"]
 [ext_resource type="Script" uid="uid://8fbbmsgnu3nh" path="res://scripts/MatchFeedInitializer.cs" id="4_qnge1"]
 [ext_resource type="Texture2D" uid="uid://cukl6s3imdo7m" path="res://assets/test_card.png" id="4_t8f0e"]
 [ext_resource type="AudioStream" uid="uid://yn5g8w5pyt07" path="res://assets/sounds/MissionToMarsMatchStart.wav" id="5_dvfkj"]
 [ext_resource type="PackedScene" uid="uid://d2facboj5jmh4" path="res://scenes/team_introduction.tscn" id="8_qlyxc"]
+[ext_resource type="PackedScene" uid="uid://bl2nkn6avepss" path="res://scenes/match_winner.tscn" id="10_dn7rr"]
 
 [sub_resource type="Animation" id="Animation_2c4ns"]
 length = 0.001
@@ -174,12 +176,17 @@ text = "Mission To Mars"
 
 [node name="scoreBanner" type="PanelContainer" parent="body" unique_id=1464670319]
 layout_mode = 2
+size_flags_vertical = 0
 theme_type_variation = &"inset"
 
 [node name="teamsBanner" type="HBoxContainer" parent="body/scoreBanner" unique_id=504128123]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
+
+[node name="team1" parent="body/scoreBanner/teamsBanner" unique_id=1159679864 instance=ExtResource("3_fnf6i")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="vsSeperator" type="PanelContainer" parent="body/scoreBanner/teamsBanner" unique_id=260879779]
 custom_minimum_size = Vector2(0, 79)
@@ -237,6 +244,11 @@ autoplay = &"RESET"
 
 [node name="sound" type="AudioStreamPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1710718885]
 
+[node name="team2" parent="body/scoreBanner/teamsBanner" unique_id=1929011178 instance=ExtResource("3_fnf6i")]
+unique_name_in_owner = true
+layout_mode = 2
+side = 1
+
 [node name="margin" type="MarginContainer" parent="body" unique_id=153560062]
 layout_mode = 2
 size_flags_vertical = 3
@@ -270,4 +282,11 @@ text = "[UNABLE TO INITIALIZE MATCH FEED]"
 
 [node name="teamIntroduction" parent="." unique_id=130797938 instance=ExtResource("8_qlyxc")]
 unique_name_in_owner = true
+z_index = 30
 layout_mode = 1
+
+[node name="matchWinner" parent="." unique_id=1391355385 instance=ExtResource("10_dn7rr")]
+unique_name_in_owner = true
+z_index = 20
+layout_mode = 1
+metadata/_edit_lock_ = true

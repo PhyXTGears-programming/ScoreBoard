@@ -388,7 +388,7 @@ public class NetworkConnection : IAsyncDisposable {
 
             if (role == NetworkConnectionRole.INBOUND) {
                 // Careful ordering
-                Task<TcpClient> waitTask = listenerForInbound.waitFor(ipEndPoint);
+                Task<TcpClient> waitTask = listenerForInbound.waitFor(ipEndPoint, pLifetimeToken);
                 listenerForInbound.start();
                 newClient = await waitTask;
                 await listenerForInbound.stop();

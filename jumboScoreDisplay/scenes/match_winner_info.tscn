@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://ca75ko6du67q3"]
+
+[ext_resource type="Theme" uid="uid://cvu0hcg8ec20y" path="res://assets/team_base_theme.tres" id="1_8okfc"]
+[ext_resource type="Script" uid="uid://bvtfoqosvf44w" path="res://scripts/MatchWinnerInfo.cs" id="2_8okfc"]
+[ext_resource type="Theme" uid="uid://dtt5m3uqnovk5" path="res://assets/score_banner_theme.tres" id="2_78q4p"]
+[ext_resource type="PackedScene" uid="uid://bqdqn00l81mri" path="res://scenes/team_base.tscn" id="3_0xmjw"]
+[ext_resource type="Texture2D" uid="uid://guj2xniow7pv" path="res://assets/icons/winner_icon.svg" id="5_8okfc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xmjw"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8okfc"]
+bg_color = Color(1, 0.5176471, 0, 1)
+
+[node name="matchWinnerInfo" type="Control" unique_id=1339936994]
+layout_mode = 3
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme = ExtResource("1_8okfc")
+script = ExtResource("2_8okfc")
+
+[node name="side" type="Panel" parent="." unique_id=1773491617]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_type_variation = &"inset"
+
+[node name="white" type="Panel" parent="side" unique_id=1444536445]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0104166
+anchor_bottom = 1.0
+offset_right = 6.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_78q4p")
+theme_type_variation = &"vsSeperatorBG"
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xmjw")
+
+[node name="vbox" type="VBoxContainer" parent="side" unique_id=131128647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="team" parent="side/vbox" unique_id=1159679864 instance=ExtResource("3_0xmjw")]
+unique_name_in_owner = true
+layout_mode = 2
+theme = null
+
+[node name="teamQuoteBanner" type="VBoxContainer" parent="side/vbox" unique_id=1039595898]
+custom_minimum_size = Vector2(0, 115)
+layout_mode = 2
+size_flags_vertical = 26
+
+[node name="spacer" type="Control" parent="side/vbox/teamQuoteBanner" unique_id=1423851901]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="winningQuotePanel" type="PanelContainer" parent="side/vbox/teamQuoteBanner" unique_id=35870621]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="margin" type="MarginContainer" parent="side/vbox/teamQuoteBanner/winningQuotePanel" unique_id=1723747467]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="winningQuote" type="Label" parent="side/vbox/teamQuoteBanner/winningQuotePanel/margin" unique_id=743041850]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("2_78q4p")
+theme_override_font_sizes/font_size = 18
+text = "Uhhh, wait we have a winning quote?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="banner" type="PanelContainer" parent="side/vbox" unique_id=1087880792]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_8okfc")
+
+[node name="winnerVisuals" type="CenterContainer" parent="side/vbox/banner" unique_id=1050161630]
+layout_mode = 2
+
+[node name="hbox" type="HBoxContainer" parent="side/vbox/banner/winnerVisuals" unique_id=553300322]
+layout_mode = 2
+
+[node name="bannerIcon" type="TextureRect" parent="side/vbox/banner/winnerVisuals/hbox" unique_id=1415780436]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 30)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_8okfc")
+stretch_mode = 5
+
+[node name="bannerText" type="Label" parent="side/vbox/banner/winnerVisuals/hbox" unique_id=55715759]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(115, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "WINNER"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 32

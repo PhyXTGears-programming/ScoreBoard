@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/belStriker.svg-266cb09280220e7b0bd1f96c628aae
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

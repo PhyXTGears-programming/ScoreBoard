@@ -8,11 +8,6 @@ public partial class TeamIntroduction : Control {
 
     // nodes
 
-    private Theme teamMercuryTheme;
-    private Theme teamVenusTheme;
-    private Theme teamJupiterTheme;
-    private Theme teamSaturnTheme;
-
     private Panel side1Panel;
     private Panel side2Panel;
 
@@ -25,10 +20,6 @@ public partial class TeamIntroduction : Control {
     // godot functions
 
     public override void _Ready() {
-        teamMercuryTheme = ResourceLoader.Load<Theme>("res://assets/team_mercury_theme.tres");
-        teamVenusTheme = ResourceLoader.Load<Theme>("res://assets/team_venus_theme.tres");
-        teamJupiterTheme = ResourceLoader.Load<Theme>("res://assets/team_jupiter_theme.tres");
-        teamSaturnTheme = ResourceLoader.Load<Theme>("res://assets/team_saturn_theme.tres");
 
         side1Panel = GetNode<Panel>("%side1");
         side2Panel = GetNode<Panel>("%side2");
@@ -42,7 +33,10 @@ public partial class TeamIntroduction : Control {
         GetViewport().SizeChanged += updateLayout;
         updateLayout();
     }
-    
+
+    public override void _ExitTree() {
+        GetViewport().SizeChanged -= updateLayout;
+    }
 
     // api
 
@@ -55,8 +49,8 @@ public partial class TeamIntroduction : Control {
     public void play(AllTeams team1Playing, AllTeams team2Playing) {
         if (!IsInsideTree()) { return; }
 
-        side1Panel.Theme = getThemeForTeam(team1Playing);
-        side2Panel.Theme = getThemeForTeam(team2Playing);
+        side1Panel.Theme = TeamUtil.getThemeForTeam(team1Playing);
+        side2Panel.Theme = TeamUtil.getThemeForTeam(team2Playing);
 
         team1NameLabel.Text = team1Playing.ToString();
         team2NameLabel.Text = team2Playing.ToString();
@@ -78,35 +72,6 @@ public partial class TeamIntroduction : Control {
 
     // functions
 
-    private Theme getThemeForTeam(AllTeams pTeam) {
-        Theme teamTheme = null;
-
-        switch (pTeam) {
-            case AllTeams.MERCURY:
-                teamTheme = teamMercuryTheme;
-                break;
-    
-            case AllTeams.VENUS:
-                teamTheme = teamVenusTheme;
-                break;
-    
-            case AllTeams.JUPITER:
-                teamTheme = teamJupiterTheme;
-                break;
-    
-            case AllTeams.SATURN:
-                teamTheme = teamSaturnTheme;
-                break;
-        }
-
-        if (teamTheme == null) {
-            Debugger.printError($"No team theme loaded for {pTeam.ToString()}");
-            return null;
-        }
-
-        return teamTheme;
-    }
-
     private void updateLayout() {
         Vector2 viewportSize = GetViewportRect().Size;
         Vector2 referenceSize = new Vector2(1152, 648);
@@ -117,11 +82,16 @@ public partial class TeamIntroduction : Control {
         );
 
         Vector2 scaledSize = referenceSize * scale;
+        Vector2 position = (viewportSize - scaledSize) / 2;
 
-        animRoot.SetAnchorsPreset(LayoutPreset.TopLeft);
+        animRoot.SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft);
         animRoot.PivotOffset = Vector2.Zero;
-        animRoot.Position = (viewportSize - scaledSize) / 2;
-        animRoot.Size = referenceSize;
+
+        animRoot.OffsetLeft = position.X;
+        animRoot.OffsetTop = position.Y;
+        animRoot.OffsetRight = position.X + referenceSize.X;
+        animRoot.OffsetBottom = position.Y + referenceSize.Y;
+
         animRoot.Scale = Vector2.One * scale;
     }
 }

@@ -58,6 +58,7 @@ internal class NetworkListener : IAsyncDisposable {
         if (Volatile.Read(ref started) != 1) { return; }
         
         listenCts.Cancel();
+        tcpListener.Stop();
         
         await listenTask.AllowCanceled();
         
@@ -80,12 +81,13 @@ internal class NetworkListener : IAsyncDisposable {
 
     // util
 
-    public Task<TcpClient> waitFor(IPAddress pIp, int pPort) {
-        return waitFor(new IPEndPoint(pIp, pPort));
+    public Task<TcpClient> waitFor(IPAddress pIp, int pPort, CancellationToken pToken = default) {
+        return waitFor(new IPEndPoint(pIp, pPort), pToken);
     }
 
-    public async Task<TcpClient> waitFor(IPEndPoint pEndPoint) {
+    public async Task<TcpClient> waitFor(IPEndPoint pEndPoint, CancellationToken pToken = default) {
         TaskCompletionSource<TcpClient> tcs = new(
+            pToken,
             TaskCreationOptions.RunContinuationsAsynchronously
         );
 
@@ -152,6 +154,7 @@ internal class NetworkListener : IAsyncDisposable {
         
         // Shutdown
         lifetimeCts.Cancel();
+        tcpListener.Stop();
 
         // Wait for remaining events
         await (listenTask.AllowCanceled() ?? Task.CompletedTask);

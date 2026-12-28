@@ -2,7 +2,7 @@
 
 importer="svg"
 type="DPITexture"
-uid="uid://qvcj0dqtj5n1"
+uid="uid://cojcp1glcffwy"
 path="res://.godot/imported/hour_glass.svg-d30e6214f6f4a4a52dd395503a61c202.dpitex"
 
 [deps]
@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/hour_glass.svg-d30e6214f6f4a4a52dd395503a61c2
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

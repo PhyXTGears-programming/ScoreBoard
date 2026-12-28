@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://bl2nkn6avepss"]
+
+[ext_resource type="Theme" uid="uid://dtt5m3uqnovk5" path="res://assets/score_banner_theme.tres" id="1_7c0ht"]
+[ext_resource type="Theme" uid="uid://c0o4m4y6nlsi4" path="res://assets/team_mercury_theme.tres" id="2_41eah"]
+[ext_resource type="Script" uid="uid://qeanqqckycwx" path="res://scripts/MatchWinnerAnimation.cs" id="2_f3qp6"]
+[ext_resource type="Script" uid="uid://wyloueq7g2ai" path="res://scripts/TeamWinnerBanner.cs" id="5_0fne6"]
+[ext_resource type="PackedScene" uid="uid://ca75ko6du67q3" path="res://scenes/match_winner_info.tscn" id="5_r1nvt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3qp6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 1)
+corner_detail = 1
+
+[sub_resource type="Animation" id="Animation_7c0ht"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("animRoot/bannerBottom:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-4000, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("videos:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("winnerInfo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_i3utt"]
+resource_name = "start"
+length = 20.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("animRoot/bannerBottom:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 1),
+"points": PackedFloat32Array(-4000, -0.25, 0, 0.25, 0, -4000, -0.24443443, -2.3709433, 0.099999964, 0.9699707, -2330.6057, -0.20000005, -242.1853, 1.5882573, 1923.2626, 1152, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.73333335, 2.2333333, 5)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("videos:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.1, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("winnerInfo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 19.533333, 19.933334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_saets"]
+_data = {
+&"RESET": SubResource("Animation_7c0ht"),
+&"start": SubResource("Animation_i3utt")
+}
+
+[node name="matchWinner" type="Control" unique_id=1391355385]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7c0ht")
+script = ExtResource("2_f3qp6")
+
+[node name="videos" type="Control" parent="." unique_id=83602287]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="Panel" parent="videos" unique_id=1446035214]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_f3qp6")
+
+[node name="hbox" type="HBoxContainer" parent="videos" unique_id=1940146329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="aspect1" type="AspectRatioContainer" parent="videos/hbox" unique_id=798629774]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 1.7778
+
+[node name="video1" type="VideoStreamPlayer" parent="videos/hbox/aspect1" unique_id=1764545926]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+expand = true
+
+[node name="aspect2" type="AspectRatioContainer" parent="videos/hbox" unique_id=814914614]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 1.7778
+
+[node name="video2" type="VideoStreamPlayer" parent="videos/hbox/aspect2" unique_id=370398019]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autoplay = true
+expand = true
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=874845941]
+libraries/ = SubResource("AnimationLibrary_saets")
+
+[node name="winnerInfo" type="Panel" parent="." unique_id=290755423]
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="split" type="HBoxContainer" parent="winnerInfo" unique_id=1394892652]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="team1" parent="winnerInfo/split" unique_id=1339936994 instance=ExtResource("5_r1nvt")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="team2" parent="winnerInfo/split" unique_id=149084920 instance=ExtResource("5_r1nvt")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+side = 1
+
+[node name="animRoot" type="Control" parent="." unique_id=1833569111]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("2_41eah")
+
+[node name="bannerTop" type="Panel" parent="animRoot" unique_id=1972933472 node_paths=PackedStringArray("follow")]
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -2304.0
+offset_right = -1151.9839
+offset_bottom = 25.0
+grow_horizontal = 2
+script = ExtResource("5_0fne6")
+follow = NodePath("../bannerBottom")
+
+[node name="text" type="Label" parent="animRoot/bannerTop" unique_id=1633010979]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "  MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS  "
+horizontal_alignment = 3
+vertical_alignment = 1
+
+[node name="bannerBottom" type="Panel" parent="animRoot" unique_id=1290046688]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4000.0
+offset_top = -25.0
+offset_right = -2847.998
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_0fne6")
+
+[node name="text" type="Label" parent="animRoot/bannerBottom" unique_id=1486154427]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "  MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS   MERCURY   WINS  "
+horizontal_alignment = 3
+vertical_alignment = 1
