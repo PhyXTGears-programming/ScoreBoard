@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/field_icon_white.svg-5090c73a57b1d7903e88b068
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

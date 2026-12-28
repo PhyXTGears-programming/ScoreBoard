@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dtx2yewvaomcm"]
 
-[ext_resource type="PackedScene" uid="uid://coiojkyvoitsj" path="res://scenes/fieldNotifications/field_notification_base.tscn" id="1_r6q3y"]
-[ext_resource type="Texture2D" uid="uid://fgh061edt823" path="res://assets/icons/controller.svg" id="2_hu8da"]
-[ext_resource type="Texture2D" uid="uid://n4ak67nfsv5e" path="res://assets/icons/field_icon_white_unsafe.svg" id="2_lbatp"]
-[ext_resource type="Texture2D" uid="uid://dhovkac3w7oim" path="res://assets/icons/arrow.svg" id="3_5ns07"]
+[ext_resource type="PackedScene" uid="uid://coiojkyvoitsj" path="res://addons/MissionToMarsCommonGodot/scenes/fieldNotifications/field_notification_base.tscn" id="1_r6q3y"]
+[ext_resource type="Texture2D" uid="uid://fgh061edt823" path="res://addons/MissionToMarsCommonGodot/assets/icons/controller.svg" id="2_hu8da"]
+[ext_resource type="Texture2D" uid="uid://n4ak67nfsv5e" path="res://addons/MissionToMarsCommonGodot/assets/icons/field_icon_white_unsafe.svg" id="2_lbatp"]
+[ext_resource type="Texture2D" uid="uid://dhovkac3w7oim" path="res://addons/MissionToMarsCommonGodot/assets/icons/arrow.svg" id="3_5ns07"]
 
 [node name="FMSConnectionLostMatchInterrupted" unique_id=1450102138 instance=ExtResource("1_r6q3y")]
 

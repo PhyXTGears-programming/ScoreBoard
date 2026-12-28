@@ -1,7 +1,7 @@
-<Project Sdk="Godot.NET.Sdk/4.6.3">
+<Project Sdk="Godot.NET.Sdk/4.8.0">
 
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <EnableDynamicLoading>true</EnableDynamicLoading>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <EnablePreviewFeatures>true</EnablePreviewFeatures>
@@ -25,10 +25,7 @@
             <CommonAddonFiles Include="..\MissionToMarsCommonGodot\addons\MissionToMarsCommonGodot\**\*.*" />
         </ItemGroup>
 
-        <Copy
-            SourceFiles="@(CommonAddonFiles)"
-            DestinationFiles="@(CommonAddonFiles->'$(MSBuildProjectDirectory)\addons\MissionToMarsCommonGodot\%(RecursiveDir)%(Filename)%(Extension)')"
-            SkipUnchangedFiles="true" />
+        <Copy SourceFiles="@(CommonAddonFiles)" DestinationFiles="@(CommonAddonFiles->'$(MSBuildProjectDirectory)\addons\MissionToMarsCommonGodot\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     </Target>
 
     <PropertyGroup>

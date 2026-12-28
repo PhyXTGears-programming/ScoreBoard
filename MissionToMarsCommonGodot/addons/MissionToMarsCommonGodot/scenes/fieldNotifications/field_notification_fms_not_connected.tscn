@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://buub883da568w"]
 
-[ext_resource type="PackedScene" uid="uid://coiojkyvoitsj" path="res://scenes/fieldNotifications/field_notification_base.tscn" id="1_ycm6c"]
+[ext_resource type="PackedScene" uid="uid://coiojkyvoitsj" path="res://addons/MissionToMarsCommonGodot/scenes/fieldNotifications/field_notification_base.tscn" id="1_ycm6c"]
 
 [node name="FMSNotConnected" unique_id=1450102138 instance=ExtResource("1_ycm6c")]
 
