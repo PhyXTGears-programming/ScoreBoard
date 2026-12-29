@@ -77,6 +77,9 @@ bg_color = Color(1, 0.7764706, 0.28627452, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w3om7"]
 bg_color = Color(0.75, 0.54812497, 0.11249998, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_685uh"]
+bg_color = Color(0.91, 0.69099337, 0.21840002, 1)
+
 [resource]
 default_font = ExtResource("1_xn70a")
 Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
@@ -108,3 +111,5 @@ Label/font_sizes/font_size = 24
 TeamUI/constants/team_id = 1
 inset/base_type = &"Control"
 inset/styles/panel = SubResource("StyleBoxFlat_w3om7")
+insetLight/base_type = &"Control"
+insetLight/styles/panel = SubResource("StyleBoxFlat_685uh")

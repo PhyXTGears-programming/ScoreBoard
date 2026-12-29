@@ -13,6 +13,7 @@ public partial class FieldNotificationViewer : Control {
     private FieldNotification currentNotification;
 
     private float notificationTimeLeft;
+    private float notificationDelayLeft;
 
     // events
 
@@ -23,6 +24,13 @@ public partial class FieldNotificationViewer : Control {
 
     public override void _Process(double delta) {
         if (!hasNotificationOnScreen) { return; }
+
+        notificationDelayLeft = Mathf.Max(notificationDelayLeft - (float) delta, 0);
+        currentNotification.Visible = false;
+
+        if (notificationDelayLeft > 0.0f) { return; }
+
+        currentNotification.Visible = true;
 
         notificationTimeLeft = Mathf.Max(notificationTimeLeft - (float) delta, 0);
 
@@ -107,6 +115,7 @@ public partial class FieldNotificationViewer : Control {
 
         currentNotification = highestPriority;
         notificationTimeLeft = currentNotification.screenTime;
+        notificationDelayLeft = currentNotification.delay;
 
         AddChild(currentNotification);
 
@@ -133,6 +142,7 @@ public partial class FieldNotificationViewer : Control {
         
         if (notification == currentNotification) {
             notificationTimeLeft = 0.0f;
+            notificationDelayLeft = 0.0f;
             currentNotification = null;
         }
         

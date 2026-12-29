@@ -24,8 +24,8 @@ public partial class TeamIntroduction : Control {
         side1Panel = GetNode<Panel>("%side1");
         side2Panel = GetNode<Panel>("%side2");
         
-        team1NameLabel = GetNode<Control>("%side1Info").GetNode<Label>("name");
-        team2NameLabel = GetNode<Control>("%side2Info").GetNode<Label>("name");
+        team1NameLabel = GetNode<Label>("%side1Info/name");
+        team2NameLabel = GetNode<Label>("%side2Info/name");
 
         anim = GetNode<AnimationPlayer>("anim");
         animRoot = GetNode<Control>("animRoot");

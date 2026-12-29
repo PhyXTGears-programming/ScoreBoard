@@ -63,9 +63,9 @@ namespace ScoreBroad;
 
         teamNameLabel = GetNode<Label>("%teamName");
         scoreLabel = GetNode<Label>("%score");
-        timerLabel = GetNode<Label>("%timerDisplay");
+        timerLabel = GetNode<Label>("%timeDisplay/margin/hbox/text");
+        timerAnimations = GetNode<AnimationPlayer>("%timeDisplay/anim");
 
-        timerAnimations = GetNode<Control>("%timerWrapper").GetNode<AnimationPlayer>("timerIcon/anim");
 
         updateName();
         updateSide();

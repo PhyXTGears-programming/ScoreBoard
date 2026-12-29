@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://bqdqn00l81mri" path="res://scenes/team_base.tscn" id="3_fnf6i"]
 [ext_resource type="Texture2D" uid="uid://b4xm17f1ju74f" path="res://assets/icons/belStriker.svg" id="4_dvfkj"]
 [ext_resource type="AudioStream" uid="uid://yn5g8w5pyt07" path="res://assets/sounds/MissionToMarsMatchStart.wav" id="5_dvfkj"]
+[ext_resource type="Texture2D" uid="uid://db6ro0rx3rs5l" path="res://assets/icons/buzzer_icon.svg" id="7_dn7rr"]
 [ext_resource type="PackedScene" uid="uid://nvxl8ryj6n0p" path="res://scenes/camera_feed.tscn" id="7_fnf6i"]
+[ext_resource type="AudioStream" uid="uid://bdssd6qj5h00i" path="res://assets/sounds/EndMatchBuzzer.mp3" id="8_ersyl"]
 [ext_resource type="PackedScene" uid="uid://d2facboj5jmh4" path="res://scenes/team_introduction.tscn" id="8_qlyxc"]
 [ext_resource type="PackedScene" uid="uid://bl2nkn6avepss" path="res://scenes/match_winner.tscn" id="10_dn7rr"]
 
@@ -23,36 +25,25 @@ tracks/0/keys = {
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
-tracks/1/type = "bezier"
+tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("striker:rotation_degrees")
+tracks/1/path = NodePath("..:self_modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("..:self_modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../../text:size_flags_vertical")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../text:size_flags_vertical")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -108,16 +99,125 @@ tracks/3/path = NodePath("../../text:size_flags_vertical")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 2.6345935, 2.900101),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 2.900101),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [4, 4, 6]
+"values": [4, 6]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qlyxc"]
 _data = {
 &"RESET": SubResource("Animation_2c4ns"),
 &"bellRing": SubResource("Animation_dvfkj")
+}
+
+[sub_resource type="Animation" id="Animation_dn7rr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../text:size_flags_vertical")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("buzzer:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("buzzer/sound:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ersyl"]
+resource_name = "buzzerPlay"
+length = 3.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../text:size_flags_vertical")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.6583333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:self_modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 3.6616),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("buzzer:rotation")
+tracks/2/interp = 6
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.13333333, 0.2, 0.26666668, 0.33333334, 0.4, 0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8000001, 0.8666667, 0.9333334, 1, 1.0666667, 1.1333334, 1.2, 1.2666668, 1.3333334, 1.4000001, 1.4666667, 1.5333334, 1.6, 1.6666667, 1.7333333, 1.8000001, 1.8666667, 1.9333334, 2, 2.0666666, 2.1333334, 2.2, 2.266667, 2.3333335, 2.4, 2.4666667, 2.5333335, 2.6000001, 2.6666667, 2.7333333, 2.8000002, 2.8666668, 2.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("buzzer/sound:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.016666668, 2.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lvggh"]
+_data = {
+&"RESET": SubResource("Animation_dn7rr"),
+&"buzzerPlay": SubResource("Animation_ersyl")
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnf6i"]
@@ -243,6 +343,26 @@ autoplay = &"RESET"
 
 [node name="sound" type="AudioStreamPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1710718885]
 
+[node name="group2" type="CanvasGroup" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=1275055170]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="buzzer" type="TextureRect" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2" unique_id=730791517]
+unique_name_in_owner = true
+offset_top = 29.0
+offset_right = 32.0
+offset_bottom = 89.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 3
+texture = ExtResource("7_dn7rr")
+stretch_mode = 5
+
+[node name="sound" type="AudioStreamPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2/buzzer" unique_id=1442129778]
+stream = ExtResource("8_ersyl")
+
+[node name="anim" type="AnimationPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2/buzzer" unique_id=302019971]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_lvggh")
+
 [node name="team2" parent="body/scoreBanner/teamsBanner" unique_id=1929011178 instance=ExtResource("3_fnf6i")]
 unique_name_in_owner = true
 layout_mode = 2
@@ -252,27 +372,27 @@ side = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="body/margin" unique_id=1037051308]
+[node name="bg" type="PanelContainer" parent="body/margin" unique_id=1037051308]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_fnf6i")
 
-[node name="vbox" type="VBoxContainer" parent="body/margin/PanelContainer" unique_id=832104120]
+[node name="vbox" type="VBoxContainer" parent="body/margin/bg" unique_id=832104120]
 layout_mode = 2
 
-[node name="cameraFeed" parent="body/margin/PanelContainer/vbox" unique_id=1941193048 instance=ExtResource("7_fnf6i")]
+[node name="cameraFeed" parent="body/margin/bg/vbox" unique_id=1941193048 instance=ExtResource("7_fnf6i")]
 layout_mode = 2
 feed_name = "Full HD webcam"
 
-[node name="bottomCameras" type="HBoxContainer" parent="body/margin/PanelContainer/vbox" unique_id=1655924880]
+[node name="bottomCameras" type="HBoxContainer" parent="body/margin/bg/vbox" unique_id=1655924880]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="cameraFeed2" parent="body/margin/PanelContainer/vbox/bottomCameras" unique_id=1329379746 instance=ExtResource("7_fnf6i")]
+[node name="cameraFeed2" parent="body/margin/bg/vbox/bottomCameras" unique_id=1329379746 instance=ExtResource("7_fnf6i")]
 layout_mode = 2
 size_flags_horizontal = 3
 feed_name = "Full HD webcam"
 
-[node name="cameraFeed3" parent="body/margin/PanelContainer/vbox/bottomCameras" unique_id=743542074 instance=ExtResource("7_fnf6i")]
+[node name="cameraFeed3" parent="body/margin/bg/vbox/bottomCameras" unique_id=743542074 instance=ExtResource("7_fnf6i")]
 layout_mode = 2
 size_flags_horizontal = 3
 feed_name = "Full HD webcam"

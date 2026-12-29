@@ -144,7 +144,8 @@ public static class CommandInputHandler {
             MatchCommand,
             ScoreCommand,
             GetTimeCommand,
-            SetWinnerCommand
+            SetWinnerCommand,
+            FieldClearCommand
         >(args).MapResult(
             
             ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -157,6 +158,7 @@ public static class CommandInputHandler {
             (ScoreCommand cmd) => Task.FromResult(ScoreCommand.run(cmd)),
             (GetTimeCommand cmd) => Task.FromResult(GetTimeCommand.run(cmd)),
             (SetWinnerCommand cmd) => Task.FromResult(SetWinnerCommand.run(cmd)),
+            (FieldClearCommand cmd) => Task.FromResult(FieldClearCommand.run(cmd)),
             (IEnumerable<Error> errs) => {
                 handleParseError(errs);
                 return Task.FromResult(1);

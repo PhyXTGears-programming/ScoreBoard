@@ -286,6 +286,19 @@ public class FMSMain {
         Debugger.printFancyBanner($"Winner: {pWinner}");
     }
 
+    public static void singalFieldClear() {
+        if (isMatchActive) {
+            Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+        Message message = Message.create("fieldClear", MessageFlags.NONE);
+
+        JSD.message(message);
+        TB1.message(message);
+        TB2.message(message);
+    }
+
     public static AllTeams getTeamPlaying(TeamSide pSide) {
         switch (pSide) {
             case TeamSide.TEAM_1:

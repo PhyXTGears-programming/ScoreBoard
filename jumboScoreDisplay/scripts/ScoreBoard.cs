@@ -17,6 +17,7 @@ public partial class ScoreBoard : Panel {
     private TeamIntroduction teamIntroductionAnimation;
     private MatchWinnerAnimation matchWinnerAnimation;
     private AnimationPlayer bellAnimation;
+    private AnimationPlayer buzzerAnimation;
     
     // godot functions
 
@@ -28,7 +29,11 @@ public partial class ScoreBoard : Panel {
 
         teamIntroductionAnimation = GetNode<TeamIntroduction>("%teamIntroduction");
         matchWinnerAnimation = GetNode<MatchWinnerAnimation>("%matchWinner");
-        bellAnimation = GetNode<Control>("%bell").GetNode<AnimationPlayer>("anim");
+        bellAnimation = GetNode<AnimationPlayer>("%bell/anim");
+        buzzerAnimation = GetNode<AnimationPlayer>("%buzzer/anim");
+
+        updateTeam1(Main.team1Playing);
+        updateTeam2(Main.team2Playing);
 
         netSetupEvents();
     }
@@ -123,14 +128,15 @@ public partial class ScoreBoard : Panel {
 
         bellAnimation.Play("bellRing");
         
-        teamIntroductionAnimation.stop();
+        teamIntroductionAnimation.reset();
     }
 
     private void matchStopped() {
         stopTeamLocalTimer(TeamSide.TEAM_1);
         stopTeamLocalTimer(TeamSide.TEAM_2);
 
-        bellAnimation.Play("RESET");
+        buzzerAnimation.Play("buzzerPlay");
+
         teamIntroductionAnimation.reset();
     }
 

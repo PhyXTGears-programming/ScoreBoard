@@ -149,7 +149,17 @@ public partial class Main : Control {
 
         Debugger.print($"Prematch signaled by FMS");
     }
+
     
+    public static void fieldClear() {
+        if (isTabletActive) {
+            Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+
+        fieldNotificationViewer.pushNotification(FieldNotifications.fieldReset);
+    }
 
     public static void startTablet() {
         if (isTabletActive) {
@@ -246,6 +256,7 @@ public partial class Main : Control {
 
         FMS.whenMessagePublish("teams", netSetTeams);
         FMS.whenMessage("prematch", MessageFlags.NONE, netUpdatePrematchInfo);
+        FMS.whenMessage("fieldClear", MessageFlags.NONE, netFieldClear);
         FMS.whenMessagePublish("matchInfo", netUpdateMatchInfo);
     }
 
@@ -297,6 +308,10 @@ public partial class Main : Control {
                 fieldNotificationViewer.pushNotification(FieldNotifications.matchOver);
             }
         }
+    }
+
+    private static void netFieldClear(MessageContext context) {
+        fieldClear();
     }
 }
 

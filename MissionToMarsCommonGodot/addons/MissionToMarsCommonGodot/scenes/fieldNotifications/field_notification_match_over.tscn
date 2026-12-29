@@ -8,6 +8,7 @@
 [node name="matchOver" unique_id=1450102138 instance=ExtResource("1_42g87")]
 priority = 5
 screenTime = 7.999999999999976
+delay = 4.0
 
 [node name="header" parent="vbox" parent_id_path=PackedInt32Array(355393531) index="0" unique_id=1987038602]
 text = "Match Over"

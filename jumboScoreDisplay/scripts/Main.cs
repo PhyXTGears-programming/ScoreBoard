@@ -90,7 +90,7 @@ public partial class Main : Control {
 
     public static void prematch() {
         if (isMatchActive) {
-            Debugger.print("Match is already active", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
             return;
         }
 
@@ -156,6 +156,16 @@ public partial class Main : Control {
         Debugger.print("Match stopped");
     }
 
+    public static void fieldClear() {
+        if (isMatchActive) {
+            Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+
+        fieldNotificationViewer.pushNotification(FieldNotifications.fieldReset);
+    }
+
     public static void whenTeamsSet(TeamsSetEvent setEvent) {
         teamsSetEvent += setEvent;
     }
@@ -207,6 +217,7 @@ public partial class Main : Control {
 
         FMS.whenMessagePublish("teams", netSetTeams);
         FMS.whenMessage("prematch", MessageFlags.NONE, netUpdatePrematchInfo);
+        FMS.whenMessage("fieldClear", MessageFlags.NONE, netFieldClear);
         FMS.whenMessagePublish("matchInfo", netUpdateMatchInfo);
     }
 
@@ -248,6 +259,10 @@ public partial class Main : Control {
         else {
             stopMatch(wasInterrupted:matchInfo.wasMatchInterrupted);
         }
+    }
+
+    private static void netFieldClear(MessageContext context) {
+        fieldClear();
     }
 }
 
