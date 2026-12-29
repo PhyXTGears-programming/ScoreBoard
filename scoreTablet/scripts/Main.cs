@@ -40,15 +40,16 @@ public partial class Main : Control {
         
         fieldNotificationViewer = GetNode<FieldNotificationViewer>("fieldNotifications");
 
-        string[] args = OS.GetCmdlineArgs();
-
-        if (Debugger.fatalIf(args.Length == 0, ErrorCodes.ERROR_GENERIC)) {
-            return;
-        }
 
 #if GODOT_ANDROID
         isTB1 = File.Exists("/storage/emulated/0/Android/data/com.missiontomars.scoringtablet/files/isTB1FlagFile.txt");
 #else
+        
+        string[] args = OS.GetCmdlineArgs();
+        
+        if (Debugger.fatalIf(args.Length == 0, ErrorCodes.ERROR_GENERIC)) {
+            return;
+        }
 
         bool givenTBArg = false;
         foreach (string arg in args) {
