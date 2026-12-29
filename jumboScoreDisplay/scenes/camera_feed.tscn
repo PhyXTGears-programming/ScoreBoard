@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://nvxl8ryj6n0p"]
+
+[ext_resource type="Shader" uid="uid://dxkds1wdll2d5" path="res://shaders/camera_feed.gdshader" id="1_a4001"]
+[ext_resource type="Texture2D" uid="uid://cukl6s3imdo7m" path="res://assets/test_card.png" id="1_f4ocm"]
+[ext_resource type="Script" uid="uid://cvbkqcjddod53" path="res://scripts/match_feed_instance.gd" id="2_a4001"]
+
+[sub_resource type="CameraTexture" id="CameraTexture_jy8si"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mtjxy"]
+shader = ExtResource("1_a4001")
+shader_parameter/camera_format = 0
+shader_parameter/camera_rgba = SubResource("CameraTexture_jy8si")
+shader_parameter/use_bt709 = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jy8si"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 1)
+corner_detail = 1
+
+[node name="cameraFeed" type="TextureRect" unique_id=1941193048]
+modulate = Color(1.2363764, 1.2363764, 1.2363764, 1)
+material = SubResource("ShaderMaterial_mtjxy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+texture = ExtResource("1_f4ocm")
+script = ExtResource("2_a4001")
+
+[node name="errorMessage" type="PanelContainer" parent="." unique_id=1921843651]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -233.75
+offset_top = -35.75
+offset_right = 233.75
+offset_bottom = 35.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jy8si")
+
+[node name="text" type="Label" parent="errorMessage" unique_id=1887035442]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 48
+text = "[NO CAMERA FEED]"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 48

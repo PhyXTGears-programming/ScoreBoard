@@ -32,7 +32,8 @@ public partial class Main : Control {
 
     public override void _EnterTree() {
         NetworkObjectManager.warmUp();
-
+        CameraServer.MonitoringFeeds = true;
+        
         fieldNotificationViewer = GetNode<FieldNotificationViewer>("fieldNotifications");
 
 #if DEBUG

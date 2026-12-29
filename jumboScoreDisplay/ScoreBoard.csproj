@@ -9,7 +9,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\MissionToMarsCommon\MissionToMarsCommon.csproj" AdditionalProperties="UseCustomInit=true" />
-    </ItemGroup>    
+    </ItemGroup>
 
     <Target Name="CopyEnvToProjectRoot" BeforeTargets="Build">
         <Copy SourceFiles="..\MissionToMarsCommon\app.env" DestinationFolder="$(MSBuildProjectDirectory)" SkipUnchangedFiles="false" />

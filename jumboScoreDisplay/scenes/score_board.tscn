@@ -5,9 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://gydrgq8km1dr" path="res://assets/icons/bell.svg" id="3_2c4ns"]
 [ext_resource type="PackedScene" uid="uid://bqdqn00l81mri" path="res://scenes/team_base.tscn" id="3_fnf6i"]
 [ext_resource type="Texture2D" uid="uid://b4xm17f1ju74f" path="res://assets/icons/belStriker.svg" id="4_dvfkj"]
-[ext_resource type="Script" uid="uid://8fbbmsgnu3nh" path="res://scripts/MatchFeedInitializer.cs" id="4_qnge1"]
-[ext_resource type="Texture2D" uid="uid://cukl6s3imdo7m" path="res://assets/test_card.png" id="4_t8f0e"]
 [ext_resource type="AudioStream" uid="uid://yn5g8w5pyt07" path="res://assets/sounds/MissionToMarsMatchStart.wav" id="5_dvfkj"]
+[ext_resource type="PackedScene" uid="uid://nvxl8ryj6n0p" path="res://scenes/camera_feed.tscn" id="7_fnf6i"]
 [ext_resource type="PackedScene" uid="uid://d2facboj5jmh4" path="res://scenes/team_introduction.tscn" id="8_qlyxc"]
 [ext_resource type="PackedScene" uid="uid://bl2nkn6avepss" path="res://scenes/match_winner.tscn" id="10_dn7rr"]
 
@@ -121,12 +120,12 @@ _data = {
 &"bellRing": SubResource("Animation_dvfkj")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t8f0e"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnf6i"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(1, 1, 1, 1)
 corner_detail = 1
 
 [node name="scoreBoard" type="Panel" unique_id=1327842373]
@@ -253,38 +252,30 @@ side = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="errorNoFeed" type="TextureRect" parent="body/margin" unique_id=1292971900]
-modulate = Color(1.2363764, 1.2363764, 1.2363764, 1)
+[node name="PanelContainer" type="PanelContainer" parent="body/margin" unique_id=1037051308]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnf6i")
+
+[node name="vbox" type="VBoxContainer" parent="body/margin/PanelContainer" unique_id=832104120]
+layout_mode = 2
+
+[node name="cameraFeed" parent="body/margin/PanelContainer/vbox" unique_id=1941193048 instance=ExtResource("7_fnf6i")]
+layout_mode = 2
+feed_name = "Full HD webcam"
+
+[node name="bottomCameras" type="HBoxContainer" parent="body/margin/PanelContainer/vbox" unique_id=1655924880]
 layout_mode = 2
 size_flags_vertical = 3
-texture = ExtResource("4_t8f0e")
-expand_mode = 1
-script = ExtResource("4_qnge1")
 
-[node name="errorMessage" type="PanelContainer" parent="body/margin/errorNoFeed" unique_id=166813829]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -233.75
-offset_top = -35.75
-offset_right = 233.75
-offset_bottom = 35.75
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_t8f0e")
-
-[node name="text" type="Label" parent="body/margin/errorNoFeed/errorMessage" unique_id=1726788364]
+[node name="cameraFeed2" parent="body/margin/PanelContainer/vbox/bottomCameras" unique_id=1329379746 instance=ExtResource("7_fnf6i")]
 layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 48
-text = "[NO CAMERA FEED]"
-horizontal_alignment = 1
-resize_font_to_fit = true
-minimum_font_size = 12
-maximum_font_size = 48
+size_flags_horizontal = 3
+feed_name = "Full HD webcam"
+
+[node name="cameraFeed3" parent="body/margin/PanelContainer/vbox/bottomCameras" unique_id=743542074 instance=ExtResource("7_fnf6i")]
+layout_mode = 2
+size_flags_horizontal = 3
+feed_name = "Full HD webcam"
 
 [node name="teamIntroduction" parent="." unique_id=130797938 instance=ExtResource("8_qlyxc")]
 unique_name_in_owner = true
