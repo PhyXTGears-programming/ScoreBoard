@@ -143,7 +143,8 @@ public static class CommandInputHandler {
             PrematchCommand,
             MatchCommand,
             ScoreCommand,
-            GetTimeCommand
+            GetTimeCommand,
+            SetWinnerCommand
         >(args).MapResult(
             
             ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -155,6 +156,7 @@ public static class CommandInputHandler {
             (MatchCommand cmd) => Task.FromResult(MatchCommand.run(cmd)),
             (ScoreCommand cmd) => Task.FromResult(ScoreCommand.run(cmd)),
             (GetTimeCommand cmd) => Task.FromResult(GetTimeCommand.run(cmd)),
+            (SetWinnerCommand cmd) => Task.FromResult(SetWinnerCommand.run(cmd)),
             (IEnumerable<Error> errs) => {
                 handleParseError(errs);
                 return Task.FromResult(1);

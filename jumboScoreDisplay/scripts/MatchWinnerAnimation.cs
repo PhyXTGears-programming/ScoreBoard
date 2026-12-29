@@ -11,8 +11,8 @@ namespace ScoreBroad;
     private AnimationPlayer anim;
     private Control animRoot;
 
-    private MatchWinnerInfo team1;
-    private MatchWinnerInfo team2;
+    private MatchWinnerInfoUI team1;
+    private MatchWinnerInfoUI team2;
 
     private VideoStreamPlayer video1;
     private VideoStreamPlayer video2;
@@ -20,8 +20,8 @@ namespace ScoreBroad;
     // godot functions
 
     public override void _Ready() {
-        team1 = GetNode<MatchWinnerInfo>("%team1");
-        team2 = GetNode<MatchWinnerInfo>("%team2");
+        team1 = GetNode<MatchWinnerInfoUI>("%team1");
+        team2 = GetNode<MatchWinnerInfoUI>("%team2");
 
         video1 = GetNode<VideoStreamPlayer>("%video1");
         video2 = GetNode<VideoStreamPlayer>("%video2");

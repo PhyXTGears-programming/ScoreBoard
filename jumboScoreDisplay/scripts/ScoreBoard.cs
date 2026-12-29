@@ -30,8 +30,6 @@ public partial class ScoreBoard : Panel {
         matchWinnerAnimation = GetNode<MatchWinnerAnimation>("%matchWinner");
         bellAnimation = GetNode<Control>("%bell").GetNode<AnimationPlayer>("anim");
 
-        matchWinnerAnimation.play(AllTeams.JUPITER, AllTeams.MERCURY, MatchWinner.TIE);
-
         netSetupEvents();
     }
 
@@ -146,6 +144,7 @@ public partial class ScoreBoard : Panel {
         Main.FMS.whenMessagePublish("score", netUpdateScore);
         Main.FMS.whenGetResponse("syncTime", netSyncTimer);
         Main.FMS.whenMessagePublish("stopTime", netStopTimer);
+        Main.FMS.whenMessagePublish("winner", netDeclareWinner);
     }
 
     private void netUpdateScore(MessageContext context) {
@@ -199,5 +198,11 @@ public partial class ScoreBoard : Panel {
                 if (IsInstanceValid(team2UI)) { team1UI.netStopOffsetTimer(pTimeAtSend); }
                 break;
         }
+    }
+
+    private void netDeclareWinner(MessageContext context) {
+        if (context.message.getPayload<MatchWinnerInfo>() is not MatchWinnerInfo matchWinnerInfo) { return; }
+
+        matchWinnerAnimation.play(Main.team1Playing, Main.team2Playing, matchWinnerInfo.winner);
     }
 }

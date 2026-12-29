@@ -5,7 +5,7 @@ using System;
 
 namespace ScoreBroad;
 
-[Tool] [GlobalClass] public partial class MatchWinnerInfo : Control {
+[Tool] [GlobalClass] public partial class MatchWinnerInfoUI : Control {
 
     // exports
 

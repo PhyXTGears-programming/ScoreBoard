@@ -258,6 +258,7 @@ modulate = Color(1.2363764, 1.2363764, 1.2363764, 1)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("4_t8f0e")
+expand_mode = 1
 script = ExtResource("4_qnge1")
 
 [node name="errorMessage" type="PanelContainer" parent="body/margin/errorNoFeed" unique_id=166813829]
@@ -267,18 +268,23 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -214.0
-offset_top = -20.0
-offset_right = 214.0
-offset_bottom = 20.0
+offset_left = -233.75
+offset_top = -35.75
+offset_right = 233.75
+offset_bottom = 35.75
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_t8f0e")
 
 [node name="text" type="Label" parent="body/margin/errorNoFeed/errorMessage" unique_id=1726788364]
 layout_mode = 2
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 48
-text = "[UNABLE TO INITIALIZE MATCH FEED]"
+text = "[NO CAMERA FEED]"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 48
 
 [node name="teamIntroduction" parent="." unique_id=130797938 instance=ExtResource("8_qlyxc")]
 unique_name_in_owner = true

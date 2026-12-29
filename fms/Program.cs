@@ -270,6 +270,22 @@ public class FMSMain {
         Debugger.printFancyBanner("Match stopped");
     }
 
+    public static void declareWinner(MatchWinner pWinner) {
+        if (isMatchActive) {
+            Debugger.print("There is already a ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
+            return;
+        }
+
+        Message message = Message.createPublish(
+            "winner",
+            new MatchWinnerInfo(pWinner)
+        );
+
+        JSD.message(message);
+
+        Debugger.printFancyBanner($"Winner: {pWinner}");
+    }
+
     public static AllTeams getTeamPlaying(TeamSide pSide) {
         switch (pSide) {
             case TeamSide.TEAM_1:

@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 namespace MissionToMarsCommon;
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
-public record struct PostMatchInfo(
+public record struct MatchWinnerInfo(
     MatchWinner winner
 ) : INetworkable {
 

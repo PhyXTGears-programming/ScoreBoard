@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ca75ko6du67q3"]
 
 [ext_resource type="Theme" uid="uid://cvu0hcg8ec20y" path="res://assets/team_base_theme.tres" id="1_8okfc"]
-[ext_resource type="Script" uid="uid://bvtfoqosvf44w" path="res://scripts/MatchWinnerInfo.cs" id="2_8okfc"]
+[ext_resource type="Script" uid="uid://bvtfoqosvf44w" path="res://scripts/MatchWinnerInfoUI.cs" id="2_8okfc"]
 [ext_resource type="Theme" uid="uid://dtt5m3uqnovk5" path="res://assets/score_banner_theme.tres" id="2_78q4p"]
 [ext_resource type="PackedScene" uid="uid://bqdqn00l81mri" path="res://scenes/team_base.tscn" id="3_0xmjw"]
 [ext_resource type="Texture2D" uid="uid://guj2xniow7pv" path="res://assets/icons/winner_icon.svg" id="5_8okfc"]
