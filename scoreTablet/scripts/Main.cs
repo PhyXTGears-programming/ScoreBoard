@@ -181,6 +181,8 @@ public partial class Main : Control {
         tabletActiveCts.Dispose();
         tabletActiveCts = new CancellationTokenSource();
 
+        fieldNotificationViewer.pushNotification(FieldNotifications.matchStart);
+
         matchStartedEvent?.Invoke();
         
         Debugger.print($"Tablet started");

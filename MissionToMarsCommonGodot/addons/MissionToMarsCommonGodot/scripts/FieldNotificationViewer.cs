@@ -13,7 +13,7 @@ public partial class FieldNotificationViewer : Control {
     private FieldNotification currentNotification;
 
     private float notificationTimeLeft;
-    private float notificationDelayLeft;
+    private float notificationVisualDelayLeft;
     
     // nodes
 
@@ -31,26 +31,15 @@ public partial class FieldNotificationViewer : Control {
 
         AddChild(audioPlayer);
     }
-    
-    private bool _notificationJustStarted = true;
 
     public override void _Process(double delta) {
         if (!hasNotificationOnScreen) { return; }
 
-        notificationDelayLeft = Mathf.Max(notificationDelayLeft - (float) delta, 0);
+        notificationVisualDelayLeft = Mathf.Max(notificationVisualDelayLeft - (float) delta, 0);
 
-        if (notificationDelayLeft > 0.0f) {
+        if (notificationVisualDelayLeft > 0.0f) {
             currentNotification.Visible = false;
-            _notificationJustStarted = true;
             return;
-        }
-
-        if (_notificationJustStarted) {
-            if (currentNotification.audio != null) {
-                audioPlayer.Stream = currentNotification.audio;
-                audioPlayer.Play();
-            }
-            _notificationJustStarted = false;
         }
 
         currentNotification.Visible = true;
@@ -138,10 +127,13 @@ public partial class FieldNotificationViewer : Control {
 
         currentNotification = highestPriority;
         notificationTimeLeft = currentNotification.screenTime;
-        notificationDelayLeft = currentNotification.delay;
-        _notificationJustStarted = true;
+        notificationVisualDelayLeft = currentNotification.visualDelay;
 
         AddChild(currentNotification);
+        if (currentNotification.audio != null) {
+            audioPlayer.Stream = currentNotification.audio;
+            audioPlayer.Play();
+        }
 
         fieldNotificationOnScreenEvent?.Invoke();
     }
@@ -166,7 +158,7 @@ public partial class FieldNotificationViewer : Control {
         
         if (notification == currentNotification) {
             notificationTimeLeft = 0.0f;
-            notificationDelayLeft = 0.0f;
+            notificationVisualDelayLeft = 0.0f;
             currentNotification = null;
             audioPlayer.Stop();
             audioPlayer.Stream = null;
@@ -191,6 +183,9 @@ public partial class FieldNotifications {
 
     public readonly static PackedScene prematch =
         ResourceLoader.Load<PackedScene>(FIELD_NOTIFICATION_SCENES_DIR + "field_notification_prematch.tscn");
+
+    public readonly static PackedScene matchStart =
+        ResourceLoader.Load<PackedScene>(FIELD_NOTIFICATION_SCENES_DIR + "field_notification_match_start.tscn");
     
     public readonly static PackedScene matchInterruptedAndStopped =
         ResourceLoader.Load<PackedScene>(FIELD_NOTIFICATION_SCENES_DIR + "field_notification_match_interrupted_and_stopped.tscn");

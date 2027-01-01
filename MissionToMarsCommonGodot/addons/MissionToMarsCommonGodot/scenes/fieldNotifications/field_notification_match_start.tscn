@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cnc3nw2ol8fiv"]
+
+[ext_resource type="PackedScene" uid="uid://62wv54waeune" path="res://addons/MissionToMarsCommonGodot/scenes/fieldNotifications/field_notification_no_visuals_base.tscn" id="1_qt5ap"]
+[ext_resource type="AudioStream" uid="uid://4gvuaw8kgipb" path="res://addons/MissionToMarsCommonGodot/assets/sounds/MissionToMarsMatchStart.wav" id="2_dddmo"]
+
+[node name="fieldNotificationMatchStart" unique_id=141848967 instance=ExtResource("1_qt5ap")]
+priority = 5
+audio = ExtResource("2_dddmo")

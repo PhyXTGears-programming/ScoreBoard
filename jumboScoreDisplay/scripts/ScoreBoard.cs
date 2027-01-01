@@ -57,7 +57,7 @@ public partial class ScoreBoard : Panel {
             backgroundMusic.currentTrack ++;
         }
 
-        const float VOLUME_DIFF = 0.2f;
+        const float VOLUME_DIFF = 0.5f;
         if (input.IsActionPressed("backgroundMusicVolumeUp")) {
             float newVolume = AudioServer.GetBusVolumeDb(Main.backgroundMusicBus) + VOLUME_DIFF;
 
@@ -152,11 +152,11 @@ public partial class ScoreBoard : Panel {
         team2UI.Theme = TeamUtil.getThemeForTeam(pTeam);
     }
 
-    private void teamsSet() {
+    private void teamsSet(bool pHintResetTeams) {
         updateTeam1(Main.team1Playing);
         updateTeam2(Main.team2Playing);
-
-        teamIntroductionAnimation.play(Main.team1Playing, Main.team2Playing);
+        
+        if (!pHintResetTeams) { teamIntroductionAnimation.play(Main.team1Playing, Main.team2Playing); }
     }
 
     private void matchStarted() {
@@ -168,7 +168,7 @@ public partial class ScoreBoard : Panel {
         teamIntroductionAnimation.reset();
     }
 
-    private void matchStopped() {
+    private void matchStopped(bool pWasInterrupted) {
         stopTeamLocalTimer(TeamSide.TEAM_1);
         stopTeamLocalTimer(TeamSide.TEAM_2);
 

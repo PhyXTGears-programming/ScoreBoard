@@ -11,7 +11,7 @@ public partial class FieldNotification : Control, IComparable<FieldNotification>
     [Export] public float screenTime = 5.0f;
     [Export] public AudioStream audio;
 
-    [Export] public float delay = 0.0f;
+    [Export] public float visualDelay = 0.0f;
 
     // functions
 

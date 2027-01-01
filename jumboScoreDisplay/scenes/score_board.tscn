@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://dtt5m3uqnovk5" path="res://assets/score_banner_theme.tres" id="1_wcrpl"]
 [ext_resource type="Script" uid="uid://buo7lk7t1hkfb" path="res://scripts/ScoreBoard.cs" id="2_2c4ns"]
 [ext_resource type="Texture2D" uid="uid://gydrgq8km1dr" path="res://assets/icons/bell.svg" id="3_2c4ns"]
+[ext_resource type="Texture2D" uid="uid://t6s6k4j775de" path="res://assets/logos/full_logo_transparent.png" id="3_ctah1"]
 [ext_resource type="PackedScene" uid="uid://bqdqn00l81mri" path="res://scenes/team_base.tscn" id="3_fnf6i"]
 [ext_resource type="Texture2D" uid="uid://b4xm17f1ju74f" path="res://assets/icons/belStriker.svg" id="4_dvfkj"]
 [ext_resource type="AudioStream" uid="uid://yn5g8w5pyt07" path="res://assets/sounds/MissionToMarsMatchStart.wav" id="5_dvfkj"]
@@ -13,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bl2nkn6avepss" path="res://scenes/match_winner.tscn" id="10_dn7rr"]
 [ext_resource type="AudioStream" uid="uid://bv3ky0w8mwvdi" path="res://assets/sounds/MissionToMarsBackgroundTracks/berrydeep-80s-retro-wave-inspirational-643443.mp3" id="12_3mi03"]
 [ext_resource type="Script" uid="uid://capodsh3whigw" path="res://scripts/MusicPlaylistPlayer.cs" id="12_lvggh"]
+[ext_resource type="Script" uid="uid://bnfwimk8ff6i6" path="res://addons/MissionToMarsCommonGodot/scripts/FieldNotificationViewer.cs" id="12_q2r4u"]
 [ext_resource type="Script" uid="uid://ci3lb3p8sxjkb" path="res://scripts/MusicPlaylist.cs" id="13_1e4tu"]
 [ext_resource type="AudioStream" uid="uid://cfenr53tbue2x" path="res://assets/sounds/MissionToMarsBackgroundTracks/9jackjack8-breezy-strings-light-disco-beat-644464.mp3" id="14_4pec0"]
 [ext_resource type="AudioStream" uid="uid://co4hfs4ubprp2" path="res://assets/sounds/MissionToMarsBackgroundTracks/alexzavesa-light-house-main-version-648459.mp3" id="15_qitn2"]
@@ -31,6 +33,14 @@
 [ext_resource type="AudioStream" uid="uid://csiglbbcs1jrh" path="res://assets/sounds/MissionToMarsBackgroundTracks/osynthw-80s-vice-synthwave-647709.mp3" id="32_jyp6l"]
 [ext_resource type="AudioStream" uid="uid://h5b4tu0n2a3r" path="res://assets/sounds/MissionToMarsBackgroundTracks/miromaxmusic-future-technology-no-copyright-650812.mp3" id="34_7tero"]
 [ext_resource type="AudioStream" uid="uid://4ryvjp1q25yh" path="res://assets/sounds/MissionToMarsBackgroundTracks/miromaxmusic-tech-corporate-no-copyright-653662.mp3" id="35_3jxim"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnf6i"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_detail = 1
 
 [sub_resource type="Animation" id="Animation_2c4ns"]
 length = 0.001
@@ -216,10 +226,10 @@ tracks/2/path = NodePath("buzzer:rotation")
 tracks/2/interp = 6
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666666, 0.13333333, 0.2, 0.26666668, 0.33333334, 0.4, 0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8000001, 0.8666667, 0.9333334, 1, 1.0666667, 1.1333334, 1.2, 1.2666668, 1.3333334, 1.4000001, 1.4666667, 1.5333334, 1.6, 1.6666667, 1.7333333, 1.8000001, 1.8666667, 1.9333334, 2, 2.0666666, 2.1333334, 2.2, 2.266667, 2.3333335, 2.4, 2.4666667, 2.5333335, 2.6000001, 2.6666667, 2.7333333, 2.8000002, 2.8666668, 2.9333334),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.06666666, 0.13333333, 0.2, 0.26666668, 0.33333334, 0.4, 0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8000001, 0.8666667, 0.9333334, 1, 1.0666667, 1.1333334, 1.2, 1.2666668, 1.3333334, 1.4000001, 1.4666667, 1.5333334, 1.6, 1.6666667, 1.7333333, 1.8000001, 1.8666667, 1.9333334, 2, 2.0666666, 2.1333334, 2.2, 2.266667, 2.3333335, 2.4, 2.4666667, 2.5333335, 2.6000001, 2.6666667, 2.7333333, 2.8000002, 2.8666668, 2.9333334, 3, 3.0666668, 3.1333334, 3.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0]
+"values": [0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0, 0.15533430342749494, 0.0, -0.15533430342749494, 0.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -228,10 +238,10 @@ tracks/3/path = NodePath("buzzer/sound:playing")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.016666668, 2.9666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.016666668),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true, false]
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lvggh"]
@@ -239,14 +249,6 @@ _data = {
 &"RESET": SubResource("Animation_dn7rr"),
 &"buzzerPlay": SubResource("Animation_ersyl")
 }
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnf6i"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(1, 1, 1, 1)
-corner_detail = 1
 
 [sub_resource type="Resource" id="Resource_lw382"]
 script = ExtResource("13_1e4tu")
@@ -272,6 +274,7 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="matchInfo" type="PanelContainer" parent="body" unique_id=452910400]
+z_index = 512
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_type_variation = &"matchInfoBanner"
@@ -298,45 +301,72 @@ layout_mode = 2
 theme_type_variation = &"MissionToMarsLogoTextColor"
 text = "Mission To Mars"
 
-[node name="scoreBanner" type="PanelContainer" parent="body" unique_id=1464670319]
+[node name="PhyXTGearsLogo" type="PanelContainer" parent="body/matchInfo/hbox" unique_id=1473200283]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_type_variation = &"MissionToMarsLogoBGColor"
+
+[node name="margin" type="MarginContainer" parent="body/matchInfo/hbox/PhyXTGearsLogo" unique_id=1310965033]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 2
+
+[node name="image" type="TextureRect" parent="body/matchInfo/hbox/PhyXTGearsLogo/margin" unique_id=932168608]
+layout_mode = 2
+texture = ExtResource("3_ctah1")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="content" type="PanelContainer" parent="body" unique_id=1037051308]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnf6i")
+
+[node name="matchContent" type="VBoxContainer" parent="body/content" unique_id=1919124968]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="scoreBanner" type="PanelContainer" parent="body/content/matchContent" unique_id=1464670319]
 layout_mode = 2
 size_flags_vertical = 0
 theme_type_variation = &"inset"
 
-[node name="teamsBanner" type="HBoxContainer" parent="body/scoreBanner" unique_id=504128123]
+[node name="teamsBanner" type="HBoxContainer" parent="body/content/matchContent/scoreBanner" unique_id=504128123]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="team1" parent="body/scoreBanner/teamsBanner" unique_id=1159679864 instance=ExtResource("3_fnf6i")]
+[node name="team1" parent="body/content/matchContent/scoreBanner/teamsBanner" unique_id=1159679864 instance=ExtResource("3_fnf6i")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="vsSeperator" type="PanelContainer" parent="body/scoreBanner/teamsBanner" unique_id=260879779]
+[node name="vsSeperator" type="PanelContainer" parent="body/content/matchContent/scoreBanner/teamsBanner" unique_id=260879779]
 custom_minimum_size = Vector2(0, 79)
 layout_mode = 2
 theme_type_variation = &"vsSeperatorBG"
 
-[node name="margin" type="MarginContainer" parent="body/scoreBanner/teamsBanner/vsSeperator" unique_id=1705883484]
+[node name="margin" type="MarginContainer" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator" unique_id=1705883484]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="vbox" type="VBoxContainer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin" unique_id=1802489576]
+[node name="vbox" type="VBoxContainer" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin" unique_id=1802489576]
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 
-[node name="text" type="Label" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=621930138]
+[node name="text" type="Label" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=621930138]
 layout_mode = 2
 size_flags_vertical = 6
 theme_type_variation = &"vsSeperatorText"
 text = "VS"
 horizontal_alignment = 1
 
-[node name="group" type="CanvasGroup" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=795820878]
+[node name="group" type="CanvasGroup" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=795820878]
 self_modulate = Color(1, 1, 1, 0)
 
-[node name="bell" type="TextureRect" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group" unique_id=578657904]
+[node name="bell" type="TextureRect" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group" unique_id=578657904]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
 offset_top = 38.0
@@ -346,7 +376,7 @@ texture = ExtResource("3_2c4ns")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="striker" type="TextureRect" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1041309424]
+[node name="striker" type="TextureRect" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1041309424]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -362,16 +392,17 @@ texture = ExtResource("4_dvfkj")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="anim" type="AnimationPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1829784109]
+[node name="anim" type="AnimationPlayer" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1829784109]
 libraries/ = SubResource("AnimationLibrary_qlyxc")
 autoplay = &"RESET"
 
-[node name="sound" type="AudioStreamPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1710718885]
+[node name="sound" type="AudioStreamPlayer" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group/bell" unique_id=1710718885]
+process_mode = 4
 
-[node name="group2" type="CanvasGroup" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=1275055170]
+[node name="group2" type="CanvasGroup" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox" unique_id=1275055170]
 self_modulate = Color(1, 1, 1, 0)
 
-[node name="buzzer" type="TextureRect" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2" unique_id=730791517]
+[node name="buzzer" type="TextureRect" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2" unique_id=730791517]
 unique_name_in_owner = true
 offset_top = 29.0
 offset_right = 32.0
@@ -381,42 +412,40 @@ size_flags_vertical = 3
 texture = ExtResource("7_dn7rr")
 stretch_mode = 5
 
-[node name="sound" type="AudioStreamPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2/buzzer" unique_id=1442129778]
+[node name="sound" type="AudioStreamPlayer" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2/buzzer" unique_id=1442129778]
+process_mode = 4
 stream = ExtResource("8_ersyl")
 
-[node name="anim" type="AnimationPlayer" parent="body/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2/buzzer" unique_id=302019971]
+[node name="anim" type="AnimationPlayer" parent="body/content/matchContent/scoreBanner/teamsBanner/vsSeperator/margin/vbox/group2/buzzer" unique_id=302019971]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_lvggh")
 
-[node name="team2" parent="body/scoreBanner/teamsBanner" unique_id=1929011178 instance=ExtResource("3_fnf6i")]
+[node name="team2" parent="body/content/matchContent/scoreBanner/teamsBanner" unique_id=1929011178 instance=ExtResource("3_fnf6i")]
 unique_name_in_owner = true
 layout_mode = 2
 side = 1
 
-[node name="margin" type="MarginContainer" parent="body" unique_id=153560062]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="bg" type="PanelContainer" parent="body/margin" unique_id=1037051308]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fnf6i")
-
-[node name="vbox" type="VBoxContainer" parent="body/margin/bg" unique_id=832104120]
-layout_mode = 2
-
-[node name="cameraFeed" parent="body/margin/bg/vbox" unique_id=1941193048 instance=ExtResource("7_fnf6i")]
+[node name="cameraFeed" parent="body/content/matchContent" unique_id=1941193048 instance=ExtResource("7_fnf6i")]
 layout_mode = 2
 feed_name = "Full HD webcam"
 
-[node name="teamIntroduction" parent="." unique_id=130797938 instance=ExtResource("8_qlyxc")]
+[node name="teamIntroduction" parent="body/content" unique_id=130797938 instance=ExtResource("8_qlyxc")]
 unique_name_in_owner = true
 z_index = 30
-layout_mode = 1
+layout_mode = 2
 
-[node name="matchWinner" parent="." unique_id=1391355385 instance=ExtResource("10_dn7rr")]
+[node name="matchWinner" parent="body/content" unique_id=1391355385 instance=ExtResource("10_dn7rr")]
 unique_name_in_owner = true
 z_index = 20
-layout_mode = 1
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="fieldNotifications" type="Control" parent="body/content" unique_id=932499819]
+unique_name_in_owner = true
+z_index = 256
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("12_q2r4u")
 metadata/_edit_lock_ = true
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1403101944]

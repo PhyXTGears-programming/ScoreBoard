@@ -23,6 +23,8 @@ public partial class Main : Control {
 
     public static int backgroundMusicBus => AudioServer.GetBusIndex("BackgroundMusic");
     public static int soundEffectsBus => AudioServer.GetBusIndex("SoundEffects");
+
+    private static float _oldBackgroundMusicVolumeDb;
     
     private static CancellationTokenSource matchActiveCts = new CancellationTokenSource();
 
@@ -37,7 +39,7 @@ public partial class Main : Control {
         NetworkObjectManager.warmUp();
         CameraServer.MonitoringFeeds = true;
         
-        fieldNotificationViewer = GetNode<FieldNotificationViewer>("fieldNotifications");
+        fieldNotificationViewer = GetNode<FieldNotificationViewer>("scoreBoard/%fieldNotifications");
 
 #if DEBUG
         Window window = GetWindow();
@@ -55,21 +57,21 @@ public partial class Main : Control {
 
         fieldNotificationViewer.whenFieldNotificationOnScreen(
             () => {
-                AudioServer.SetBusMute(backgroundMusicBus, true);
+                _oldBackgroundMusicVolumeDb = AudioServer.GetBusVolumeDb(backgroundMusicBus);
+                AudioServer.SetBusVolumeDb(backgroundMusicBus, -22.0f);
                 AudioServer.SetBusMute(soundEffectsBus, true);
             }
         );
 
-        // Don't unmute
-        // fieldNotificationViewer.whenFieldNotificationAllCleared(
-        //     () => {
-        //         AudioServer.SetBusMute(backgroundMusicBus, false);
-        //         AudioServer.SetBusMute(soundEffectsBus, false);
-        //     }
-        // );
+        fieldNotificationViewer.whenFieldNotificationAllCleared(
+            () => {
+                AudioServer.SetBusMute(soundEffectsBus, false);
 
-        // Wait for operator input
-        AudioServer.SetBusMute(backgroundMusicBus, true);
+                // Restore old volume
+                AudioServer.SetBusVolumeDb(backgroundMusicBus, _oldBackgroundMusicVolumeDb);
+            }
+        );
+
         AudioServer.SetBusMute(soundEffectsBus, true);
         
         FMSNotConnectedNotificationTempRef =
@@ -92,7 +94,7 @@ public partial class Main : Control {
     
     // api
 
-    public static void setTeams(AllTeams pTeam1Playing, AllTeams pTeam2Playing) {
+    public static void setTeams(AllTeams pTeam1Playing, AllTeams pTeam2Playing, bool pHintTeamWereReset = false) {
         if (isMatchActive) {
             Debugger.print("There is an ongoing match", pErrorLevel:Debugger.ErrorLevel.WARNING);
             return;
@@ -106,7 +108,7 @@ public partial class Main : Control {
         Debugger.print($"{TeamSide.TEAM_1} is {team1Playing}");
         Debugger.print($"{TeamSide.TEAM_2} is {team2Playing}");
 
-        teamsSetEvent?.Invoke();
+        teamsSetEvent?.Invoke(pHintTeamWereReset);
 
         Debugger.print("Teams set");
     }
@@ -145,7 +147,7 @@ public partial class Main : Control {
         matchActiveCts.Dispose();
         matchActiveCts = new CancellationTokenSource();
 
-        AudioServer.SetBusMute(AudioServer.GetBusIndex("BackgroundMusic"), true);
+        fieldNotificationViewer.pushNotification(FieldNotifications.matchStart);
 
         matchStartedEvent?.Invoke();
         
@@ -166,16 +168,12 @@ public partial class Main : Control {
 
         matchActiveCts.Cancel();
 
-        // Wait for input from operator instead
-        // AudioServer.SetBusMute(AudioServer.GetBusIndex("BackgroundMusic"), false);
-
-        matchStoppedEvent?.Invoke();
+        matchStoppedEvent?.Invoke(wasInterrupted);
 
         if (wasInterrupted) {
             fieldNotificationViewer.pushNotification(FieldNotifications.matchInterruptedAndStopped);
         }
         else {
-            // FIXME: Add small delay before showing this so that the people can still see end of match visuals
             fieldNotificationViewer.pushNotification(FieldNotifications.matchOver);
         }
         
@@ -239,7 +237,7 @@ public partial class Main : Control {
                 fieldNotificationViewer.pushNotification(FieldNotifications.FMSConnectionLostMatchInterrupted);
                 stopMatch(wasInterrupted:true);
                 // FIXME: If default teams change this is broken
-                setTeams(AllTeams.MERCURY, AllTeams.MERCURY);
+                setTeams(AllTeams.MERCURY, AllTeams.MERCURY, pHintTeamWereReset:true);
             }
         );
 
@@ -372,6 +370,6 @@ public static partial class TeamUtil {
     }
 }
 
-public delegate void TeamsSetEvent();
+public delegate void TeamsSetEvent(bool pHintResetTeams);
 public delegate void MatchStartedEvent();
-public delegate void MatchStoppedEvent();
+public delegate void MatchStoppedEvent(bool pWasInterrupted);

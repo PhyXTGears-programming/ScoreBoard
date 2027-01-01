@@ -3,11 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://coiojkyvoitsj" path="res://addons/MissionToMarsCommonGodot/scenes/fieldNotifications/field_notification_base.tscn" id="1_42g87"]
 [ext_resource type="Texture2D" uid="uid://fgh061edt823" path="res://addons/MissionToMarsCommonGodot/assets/icons/controller.svg" id="2_cgywd"]
 [ext_resource type="Texture2D" uid="uid://n4ak67nfsv5e" path="res://addons/MissionToMarsCommonGodot/assets/icons/field_icon_white_unsafe.svg" id="2_enfdo"]
+[ext_resource type="AudioStream" uid="uid://d180l5ql4kbl7" path="res://addons/MissionToMarsCommonGodot/assets/sounds/MissionToMarsMatchEndBuzzer.mp3" id="2_mmtjo"]
 [ext_resource type="Texture2D" uid="uid://dhovkac3w7oim" path="res://addons/MissionToMarsCommonGodot/assets/icons/arrow.svg" id="3_lrin2"]
 
 [node name="matchOver" unique_id=1450102138 instance=ExtResource("1_42g87")]
 priority = 5
 screenTime = 7.999999999999976
+audio = ExtResource("2_mmtjo")
 delay = 4.0
 
 [node name="header" parent="vbox" parent_id_path=PackedInt32Array(355393531) index="0" unique_id=1987038602]
@@ -31,4 +33,4 @@ flip_v = true
 texture = ExtResource("2_enfdo")
 
 [node name="color" parent="." index="1" unique_id=1853137629]
-color = Color(0.0333333, 0, 1, 1)
+color = Color(0.39666662, 0, 0.7, 1)
