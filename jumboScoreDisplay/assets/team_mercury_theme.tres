@@ -9,7 +9,7 @@ bg_color = Color(0.3515, 0.3552, 0.37, 1)
 bg_color = Color(0.2945, 0.2976, 0.31, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxtaw"]
-bg_color = Color(0.329, 0.3332, 0.35, 1)
+bg_color = Color(0.3102, 0.31416002, 0.33, 1)
 
 [resource]
 default_font = ExtResource("1_gxtaw")

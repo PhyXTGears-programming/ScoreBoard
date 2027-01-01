@@ -2,12 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://coiojkyvoitsj" path="res://addons/MissionToMarsCommonGodot/scenes/fieldNotifications/field_notification_base.tscn" id="1_rh6kb"]
 [ext_resource type="Texture2D" uid="uid://n4ak67nfsv5e" path="res://addons/MissionToMarsCommonGodot/assets/icons/field_icon_white_unsafe.svg" id="2_ala8x"]
+[ext_resource type="AudioStream" uid="uid://bst3gl14bbjlx" path="res://addons/MissionToMarsCommonGodot/assets/sounds/MissionToMarsMatchAbort.wav" id="2_uid1l"]
 [ext_resource type="Texture2D" uid="uid://fgh061edt823" path="res://addons/MissionToMarsCommonGodot/assets/icons/controller.svg" id="2_vkrfw"]
 [ext_resource type="Texture2D" uid="uid://dhovkac3w7oim" path="res://addons/MissionToMarsCommonGodot/assets/icons/arrow.svg" id="3_e55w6"]
 
 [node name="matchInterruptedAndStopped" unique_id=1450102138 instance=ExtResource("1_rh6kb")]
 priority = 5
 screenTime = 9.99999999999997
+audio = ExtResource("2_uid1l")
 
 [node name="header" parent="vbox" parent_id_path=PackedInt32Array(355393531) index="0" unique_id=1987038602]
 text = "Match Stopped"

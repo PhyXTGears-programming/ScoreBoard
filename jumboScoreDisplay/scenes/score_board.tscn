@@ -11,6 +11,26 @@
 [ext_resource type="AudioStream" uid="uid://bdssd6qj5h00i" path="res://assets/sounds/EndMatchBuzzer.mp3" id="8_ersyl"]
 [ext_resource type="PackedScene" uid="uid://d2facboj5jmh4" path="res://scenes/team_introduction.tscn" id="8_qlyxc"]
 [ext_resource type="PackedScene" uid="uid://bl2nkn6avepss" path="res://scenes/match_winner.tscn" id="10_dn7rr"]
+[ext_resource type="AudioStream" uid="uid://bv3ky0w8mwvdi" path="res://assets/sounds/MissionToMarsBackgroundTracks/berrydeep-80s-retro-wave-inspirational-643443.mp3" id="12_3mi03"]
+[ext_resource type="Script" uid="uid://capodsh3whigw" path="res://scripts/MusicPlaylistPlayer.cs" id="12_lvggh"]
+[ext_resource type="Script" uid="uid://ci3lb3p8sxjkb" path="res://scripts/MusicPlaylist.cs" id="13_1e4tu"]
+[ext_resource type="AudioStream" uid="uid://cfenr53tbue2x" path="res://assets/sounds/MissionToMarsBackgroundTracks/9jackjack8-breezy-strings-light-disco-beat-644464.mp3" id="14_4pec0"]
+[ext_resource type="AudioStream" uid="uid://co4hfs4ubprp2" path="res://assets/sounds/MissionToMarsBackgroundTracks/alexzavesa-light-house-main-version-648459.mp3" id="15_qitn2"]
+[ext_resource type="AudioStream" uid="uid://ccqgnb6yqs4up" path="res://assets/sounds/MissionToMarsBackgroundTracks/berrydeep-80s-synth-pop-643404.mp3" id="17_2l4s2"]
+[ext_resource type="AudioStream" uid="uid://cdc1un1jwfjj" path="res://assets/sounds/MissionToMarsBackgroundTracks/danyvin-inspiring-chill-travel-or-vlog-652961.mp3" id="18_t68sr"]
+[ext_resource type="AudioStream" uid="uid://dqvjotyrg323s" path="res://assets/sounds/MissionToMarsBackgroundTracks/audiodollar-ambient-corporate-651135.mp3" id="19_cxrw8"]
+[ext_resource type="AudioStream" uid="uid://r6ykpt4oxx1a" path="res://assets/sounds/MissionToMarsBackgroundTracks/viacheslavstarostin-abstract-technology-642005.mp3" id="20_qgopk"]
+[ext_resource type="AudioStream" uid="uid://b4hvfm5axvs3p" path="res://assets/sounds/MissionToMarsBackgroundTracks/starostin-background-music-642495.mp3" id="21_km2rm"]
+[ext_resource type="AudioStream" uid="uid://cccqejq6p6wv8" path="res://assets/sounds/MissionToMarsBackgroundTracks/danyvin-the-luxury-real-estate-648317.mp3" id="22_jc5ld"]
+[ext_resource type="AudioStream" uid="uid://btothgligri0b" path="res://assets/sounds/MissionToMarsBackgroundTracks/danyvin-it-is-smooth-656833.mp3" id="23_o1hyy"]
+[ext_resource type="AudioStream" uid="uid://b476sxf46jejb" path="res://assets/sounds/MissionToMarsBackgroundTracks/viacheslavstarostin-elevator-elevator-music-647794.mp3" id="25_sdsni"]
+[ext_resource type="AudioStream" uid="uid://dffn2nf7s5yjx" path="res://assets/sounds/MissionToMarsBackgroundTracks/starostin-classical-classical-music-642496.mp3" id="26_enoku"]
+[ext_resource type="AudioStream" uid="uid://dv1qu1k7ba0h3" path="res://assets/sounds/MissionToMarsBackgroundTracks/sosin-background-music-650340.mp3" id="28_n73l5"]
+[ext_resource type="AudioStream" uid="uid://bgcjlbs6egla4" path="res://assets/sounds/MissionToMarsBackgroundTracks/alexzavesa-techno-dynamic-60s-644838.mp3" id="30_huxrl"]
+[ext_resource type="AudioStream" uid="uid://cd31xsnt2i2ej" path="res://assets/sounds/MissionToMarsBackgroundTracks/berrydeep-technolology-electro-643393.mp3" id="31_o0vi7"]
+[ext_resource type="AudioStream" uid="uid://csiglbbcs1jrh" path="res://assets/sounds/MissionToMarsBackgroundTracks/osynthw-80s-vice-synthwave-647709.mp3" id="32_jyp6l"]
+[ext_resource type="AudioStream" uid="uid://h5b4tu0n2a3r" path="res://assets/sounds/MissionToMarsBackgroundTracks/miromaxmusic-future-technology-no-copyright-650812.mp3" id="34_7tero"]
+[ext_resource type="AudioStream" uid="uid://4ryvjp1q25yh" path="res://assets/sounds/MissionToMarsBackgroundTracks/miromaxmusic-tech-corporate-no-copyright-653662.mp3" id="35_3jxim"]
 
 [sub_resource type="Animation" id="Animation_2c4ns"]
 length = 0.001
@@ -141,7 +161,7 @@ tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("buzzer:rotation")
-tracks/2/interp = 1
+tracks/2/interp = 6
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
@@ -227,6 +247,11 @@ content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(1, 1, 1, 1)
 corner_detail = 1
+
+[sub_resource type="Resource" id="Resource_lw382"]
+script = ExtResource("13_1e4tu")
+tracks = Array[AudioStream]([ExtResource("14_4pec0"), ExtResource("15_qitn2"), ExtResource("17_2l4s2"), ExtResource("18_t68sr"), ExtResource("19_cxrw8"), ExtResource("20_qgopk"), ExtResource("21_km2rm"), ExtResource("22_jc5ld"), ExtResource("23_o1hyy"), ExtResource("25_sdsni"), ExtResource("26_enoku"), ExtResource("28_n73l5"), ExtResource("30_huxrl"), ExtResource("31_o0vi7"), ExtResource("32_jyp6l"), ExtResource("34_7tero"), ExtResource("18_t68sr"), ExtResource("12_3mi03"), ExtResource("35_3jxim")])
+metadata/_custom_type_script = "uid://ci3lb3p8sxjkb"
 
 [node name="scoreBoard" type="Panel" unique_id=1327842373]
 anchors_preset = 15
@@ -383,20 +408,6 @@ layout_mode = 2
 layout_mode = 2
 feed_name = "Full HD webcam"
 
-[node name="bottomCameras" type="HBoxContainer" parent="body/margin/bg/vbox" unique_id=1655924880]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="cameraFeed2" parent="body/margin/bg/vbox/bottomCameras" unique_id=1329379746 instance=ExtResource("7_fnf6i")]
-layout_mode = 2
-size_flags_horizontal = 3
-feed_name = "Full HD webcam"
-
-[node name="cameraFeed3" parent="body/margin/bg/vbox/bottomCameras" unique_id=743542074 instance=ExtResource("7_fnf6i")]
-layout_mode = 2
-size_flags_horizontal = 3
-feed_name = "Full HD webcam"
-
 [node name="teamIntroduction" parent="." unique_id=130797938 instance=ExtResource("8_qlyxc")]
 unique_name_in_owner = true
 z_index = 30
@@ -407,3 +418,8 @@ unique_name_in_owner = true
 z_index = 20
 layout_mode = 1
 metadata/_edit_lock_ = true
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1403101944]
+bus = &"BackgroundMusic"
+script = ExtResource("12_lvggh")
+playlist = SubResource("Resource_lw382")

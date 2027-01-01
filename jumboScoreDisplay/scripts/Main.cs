@@ -20,6 +20,9 @@ public partial class Main : Control {
 
     public static bool isMatchActive => !matchActiveCts.IsCancellationRequested;
     public static CancellationToken matchToken => matchActiveCts.Token;
+
+    public static int backgroundMusicBus => AudioServer.GetBusIndex("BackgroundMusic");
+    public static int soundEffectsBus => AudioServer.GetBusIndex("SoundEffects");
     
     private static CancellationTokenSource matchActiveCts = new CancellationTokenSource();
 
@@ -50,8 +53,28 @@ public partial class Main : Control {
             pLocalPort:NetworkConstants.JSD_PORT
         );
 
+        fieldNotificationViewer.whenFieldNotificationOnScreen(
+            () => {
+                AudioServer.SetBusMute(backgroundMusicBus, true);
+                AudioServer.SetBusMute(soundEffectsBus, true);
+            }
+        );
+
+        // Don't unmute
+        // fieldNotificationViewer.whenFieldNotificationAllCleared(
+        //     () => {
+        //         AudioServer.SetBusMute(backgroundMusicBus, false);
+        //         AudioServer.SetBusMute(soundEffectsBus, false);
+        //     }
+        // );
+
+        // Wait for operator input
+        AudioServer.SetBusMute(backgroundMusicBus, true);
+        AudioServer.SetBusMute(soundEffectsBus, true);
+        
         FMSNotConnectedNotificationTempRef =
             fieldNotificationViewer.pushNotification(FieldNotifications.FMSNotConnected);
+        
     }
 
     public override void _Ready() {
@@ -66,7 +89,7 @@ public partial class Main : Control {
     public override async void _ExitTree() {
         await FMS.DisposeAsync();
     }
-
+    
     // api
 
     public static void setTeams(AllTeams pTeam1Playing, AllTeams pTeam2Playing) {
@@ -122,6 +145,8 @@ public partial class Main : Control {
         matchActiveCts.Dispose();
         matchActiveCts = new CancellationTokenSource();
 
+        AudioServer.SetBusMute(AudioServer.GetBusIndex("BackgroundMusic"), true);
+
         matchStartedEvent?.Invoke();
         
         Debugger.print($"Match started: {team1Playing} VS {team2Playing}");
@@ -140,6 +165,9 @@ public partial class Main : Control {
         }
 
         matchActiveCts.Cancel();
+
+        // Wait for input from operator instead
+        // AudioServer.SetBusMute(AudioServer.GetBusIndex("BackgroundMusic"), false);
 
         matchStoppedEvent?.Invoke();
 

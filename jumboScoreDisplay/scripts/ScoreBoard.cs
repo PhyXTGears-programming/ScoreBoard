@@ -18,6 +18,8 @@ public partial class ScoreBoard : Panel {
     private MatchWinnerAnimation matchWinnerAnimation;
     private AnimationPlayer bellAnimation;
     private AnimationPlayer buzzerAnimation;
+
+    private MusicPlaylistPlayer backgroundMusic;
     
     // godot functions
 
@@ -31,12 +33,47 @@ public partial class ScoreBoard : Panel {
         matchWinnerAnimation = GetNode<MatchWinnerAnimation>("%matchWinner");
         bellAnimation = GetNode<AnimationPlayer>("%bell/anim");
         buzzerAnimation = GetNode<AnimationPlayer>("%buzzer/anim");
+        backgroundMusic = GetNode<MusicPlaylistPlayer>("music");
 
         updateTeam1(Main.team1Playing);
         updateTeam2(Main.team2Playing);
 
         netSetupEvents();
     }
+
+    public override void _Input(InputEvent input) {
+        if (input.IsActionPressed("toggleBackgroundMusic")) {
+            bool wasMuted = AudioServer.IsBusMute(Main.backgroundMusicBus);
+
+            AudioServer.SetBusMute(Main.backgroundMusicBus, !wasMuted);
+            backgroundMusic.StreamPaused = !wasMuted;
+
+            if (wasMuted && !backgroundMusic.Playing) {
+                backgroundMusic.Play();
+            }
+        }
+
+        if (input.IsActionPressed("nextBackgroundTrack")) {
+            backgroundMusic.currentTrack ++;
+        }
+
+        const float VOLUME_DIFF = 0.2f;
+        if (input.IsActionPressed("backgroundMusicVolumeUp")) {
+            float newVolume = AudioServer.GetBusVolumeDb(Main.backgroundMusicBus) + VOLUME_DIFF;
+
+            AudioServer.SetBusVolumeDb(Main.backgroundMusicBus, newVolume);
+
+            Debugger.print($"Background music volume offset at: {newVolume:F2} db");
+        }
+        else if (input.IsActionPressed("backgroundMusicVolumeDown")) {
+            float newVolume = AudioServer.GetBusVolumeDb(Main.backgroundMusicBus) - VOLUME_DIFF;
+
+            AudioServer.SetBusVolumeDb(Main.backgroundMusicBus, newVolume);
+
+            Debugger.print($"Background music volume offset at: {newVolume:F2} db");
+        }
+    }
+
 
     // api
 

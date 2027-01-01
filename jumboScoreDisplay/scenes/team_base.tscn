@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bqdqn00l81mri"]
 
-[ext_resource type="Theme" uid="uid://cvu0hcg8ec20y" path="res://assets/team_base_theme.tres" id="1_sphai"]
+[ext_resource type="Theme" uid="uid://c0o4m4y6nlsi4" path="res://assets/team_mercury_theme.tres" id="1_6r0h8"]
 [ext_resource type="Script" uid="uid://bm7evktevr380" path="res://scripts/TeamUI.cs" id="2_6r0h8"]
 [ext_resource type="Texture2D" uid="uid://guj2xniow7pv" path="res://assets/icons/winner_icon.svg" id="3_6r0h8"]
 [ext_resource type="Shader" uid="uid://dcq1k45fjcayh" path="res://shaders/hour_glass.gdshader" id="3_puh3v"]
 [ext_resource type="Texture2D" uid="uid://cojcp1glcffwy" path="res://assets/icons/hour_glass.svg" id="3_r2jui"]
 [ext_resource type="Texture2D" uid="uid://dmv64q4kh5ipc" path="res://assets/icons/hour_glass_mask.svg" id="4_r2jui"]
+[ext_resource type="AudioStream" uid="uid://dpkdp81ipnk6s" path="res://assets/sounds/MissionToMarsTimerStop.wav" id="7_0ciqn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r2jui"]
 resource_local_to_scene = true
@@ -138,6 +139,18 @@ tracks/8/keys = {
 "update": 1,
 "values": [""]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../../../../sound:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_6r0h8"]
 resource_name = "timerStart"
@@ -253,6 +266,7 @@ tracks/8/keys = {
 
 [sub_resource type="Animation" id="Animation_0ciqn"]
 resource_name = "timerStop"
+length = 1.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -325,6 +339,18 @@ tracks/5/keys = {
 "update": 1,
 "values": ["", "insetLight", "", "insetLight", "", "insetLight"]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../../../sound:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0ciqn"]
 _data = {
@@ -338,7 +364,7 @@ custom_minimum_size = Vector2(230, 95)
 offset_right = 516.0
 offset_bottom = 98.0
 size_flags_horizontal = 3
-theme = ExtResource("1_sphai")
+theme = ExtResource("1_6r0h8")
 theme_type_variation = &"inset"
 script = ExtResource("2_6r0h8")
 timerElapsedTimeExportedString = "00:00"
@@ -502,6 +528,10 @@ root_node = NodePath("../margin/hbox/timerWrapper/timerIcon")
 libraries/ = SubResource("AnimationLibrary_0ciqn")
 autoplay = &"RESET"
 
+[node name="sound" type="AudioStreamPlayer" parent="vbox/content/mainElements/margin/hbox/timeDisplay" unique_id=1624344750]
+stream = ExtResource("7_0ciqn")
+bus = &"SoundEffects"
+
 [node name="scoreDisplay" type="VBoxContainer" parent="vbox/content/mainElements/margin/hbox" unique_id=768175186]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -513,7 +543,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 12
-text = "NAME"
+text = "MERCURY"
 horizontal_alignment = 1
 resize_font_to_fit = true
 minimum_font_size = 12

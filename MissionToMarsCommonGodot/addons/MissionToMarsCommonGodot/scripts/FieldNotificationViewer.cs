@@ -14,6 +14,10 @@ public partial class FieldNotificationViewer : Control {
 
     private float notificationTimeLeft;
     private float notificationDelayLeft;
+    
+    // nodes
+
+    private AudioStreamPlayer audioPlayer;
 
     // events
 
@@ -22,19 +26,38 @@ public partial class FieldNotificationViewer : Control {
 
     // godot functions
 
+    public override void _Ready() {
+        audioPlayer = new AudioStreamPlayer();
+
+        AddChild(audioPlayer);
+    }
+    
+    private bool _notificationJustStarted = true;
+
     public override void _Process(double delta) {
         if (!hasNotificationOnScreen) { return; }
 
         notificationDelayLeft = Mathf.Max(notificationDelayLeft - (float) delta, 0);
-        currentNotification.Visible = false;
 
-        if (notificationDelayLeft > 0.0f) { return; }
+        if (notificationDelayLeft > 0.0f) {
+            currentNotification.Visible = false;
+            _notificationJustStarted = true;
+            return;
+        }
+
+        if (_notificationJustStarted) {
+            if (currentNotification.audio != null) {
+                audioPlayer.Stream = currentNotification.audio;
+                audioPlayer.Play();
+            }
+            _notificationJustStarted = false;
+        }
 
         currentNotification.Visible = true;
 
         notificationTimeLeft = Mathf.Max(notificationTimeLeft - (float) delta, 0);
 
-        if (notificationTimeLeft == 0) {
+        if (notificationTimeLeft == 0.0f) {
             removeNotification(currentNotification);
         }
     }
@@ -116,6 +139,7 @@ public partial class FieldNotificationViewer : Control {
         currentNotification = highestPriority;
         notificationTimeLeft = currentNotification.screenTime;
         notificationDelayLeft = currentNotification.delay;
+        _notificationJustStarted = true;
 
         AddChild(currentNotification);
 
@@ -144,6 +168,8 @@ public partial class FieldNotificationViewer : Control {
             notificationTimeLeft = 0.0f;
             notificationDelayLeft = 0.0f;
             currentNotification = null;
+            audioPlayer.Stop();
+            audioPlayer.Stream = null;
         }
         
         notification.QueueFree();
